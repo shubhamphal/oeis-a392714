@@ -1232,9 +1232,8 @@ private theorem coeff_uniform_trunc_exp {n : ℕ} (c : Fin (2 * n) → ℚ) :
     let μ : Fin m →₀ ℕ := Finsupp.equivFunOnFinite.symm (fun _ => n)
     let U : Fin (2 * n) → MvPolynomial (Fin m) ℚ :=
       fun r => ∑ k : Fin m, if k.1 < r.1 then MvPolynomial.X k else 0
-    MvPolynomial.coeff μ
-      (∏ r : Fin (2 * n), ∑ d ∈ Finset.range (N + 1),
-        MvPolynomial.C (c r ^ d / (d.factorial : ℚ)) * U r ^ d) =
+    (∏ r : Fin (2 * n), ∑ d ∈ Finset.range (N + 1),
+        MvPolynomial.C (c r ^ d / (d.factorial : ℚ)) * U r ^ d).coeff μ =
     (∏ k : Fin m, (∑ r : Fin (2 * n), if k.1 < r.1 then c r else 0) ^ n) /
       ((n.factorial : ℚ) ^ m) := by
   intro m N μ U
@@ -1281,9 +1280,9 @@ private theorem coeff_uniform_trunc_exp {n : ℕ} (c : Fin (2 * n) → ℚ) :
       (rowSet r).filter (fun α => ∑ k : Fin m, α k ≤ N)).filter
       (fun A => ∀ k : Fin m, ∑ r : Fin (2 * n), A r k = n)
   have hprod_term : ∀ A : Fin (2 * n) → Fin m → ℕ,
-      MvPolynomial.coeff μ (∏ r : Fin (2 * n),
+      (∏ r : Fin (2 * n),
         (MvPolynomial.C (∏ k : Fin m, c r ^ A r k / ((A r k).factorial : ℚ)) *
-          ∏ k : Fin m, (MvPolynomial.X k : MvPolynomial (Fin m) ℚ) ^ A r k)) =
+          ∏ k : Fin m, (MvPolynomial.X k : MvPolynomial (Fin m) ℚ) ^ A r k)).coeff μ =
       if ∀ k : Fin m, ∑ r : Fin (2 * n), A r k = n then
         ∏ r : Fin (2 * n), ∏ k : Fin m, c r ^ A r k / ((A r k).factorial : ℚ)
       else 0 := by
@@ -1315,9 +1314,9 @@ private theorem coeff_uniform_trunc_exp {n : ℕ} (c : Fin (2 * n) → ℚ) :
   have hpi_eq :
       (∑ A ∈ Fintype.piFinset (fun r : Fin (2 * n) =>
           (rowSet r).filter (fun α => ∑ k : Fin m, α k ≤ N)),
-        MvPolynomial.coeff μ (∏ r : Fin (2 * n),
+        (∏ r : Fin (2 * n),
           (MvPolynomial.C (∏ k : Fin m, c r ^ A r k / ((A r k).factorial : ℚ)) *
-            ∏ k : Fin m, MvPolynomial.X k ^ A r k))) =
+            ∏ k : Fin m, MvPolynomial.X k ^ A r k)).coeff μ) =
       ∑ B ∈ Fintype.piFinset (fun k : Fin m =>
           (Fintype.piFinset fun r : Fin (2 * n) =>
             if r ∈ tr k then Finset.range (n + 1) else {0}).filter
@@ -1404,7 +1403,7 @@ private theorem coeff_uniform_trunc_exp {n : ℕ} (c : Fin (2 * n) → ℚ) :
 private theorem coeff_eq_zero_of_homog_ne {m : ℕ} {P : MvPolynomial (Fin m) ℚ} {D : ℕ}
     (hP : ∀ ν ∈ P.support, (∑ k : Fin m, ν k) = D)
     {μ : Fin m →₀ ℕ} (hne : (∑ k : Fin m, μ k) ≠ D) :
-    MvPolynomial.coeff μ P = 0 := by
+    P.coeff μ = 0 := by
   by_contra hc
   exact hne (hP μ (MvPolynomial.mem_support_iff.mpr hc))
 
@@ -1464,9 +1463,9 @@ private theorem support_prod_linear_pow {m M : ℕ} (s : Fin M → Finset (Fin m
   exact hfin Finset.univ
 
 private theorem coeff_positiveRootProd_eq_reduced {n : ℕ} (hn : 1 ≤ n) :
-    MvPolynomial.coeff
-      (Finsupp.equivFunOnFinite.symm fun _ : Fin (2 * n - 1) => n)
-      (positiveRootProd (2 * n - 1)) = (reducedWronskianConst n : ℤ) := by
+    (positiveRootProd (2 * n - 1)).coeff
+      (Finsupp.equivFunOnFinite.symm fun _ : Fin (2 * n - 1) => n) =
+        (reducedWronskianConst n : ℤ) := by
   let m := 2 * n - 1
   let P : Finset (Fin (2 * n) × Fin (2 * n)) :=
     Finset.univ.filter fun p => p.1.1 < p.2.1
@@ -1497,8 +1496,8 @@ private theorem coeff_positiveRootProd_eq_reduced {n : ℕ} (hn : 1 ≤ n) :
       · rw [if_neg h, if_neg (fun h' => h (hiff.mpr h'))]
   rw [hprod, Finset.prod_sum, MvPolynomial.coeff_sum]
   have hterm : ∀ (f : ∀ a ∈ P, Fin m),
-      MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm fun _ : Fin m => n)
-        (∏ a ∈ P.attach, (MvPolynomial.X (f a.1 a.2) : MvPolynomial (Fin m) ℤ)) =
+      (∏ a ∈ P.attach, (MvPolynomial.X (f a.1 a.2) : MvPolynomial (Fin m) ℤ)).coeff
+        (Finsupp.equivFunOnFinite.symm fun _ : Fin m => n) =
       if ∀ k : Fin m, (P.attach.filter fun a => f a.1 a.2 = k).card = n then 1 else 0 := by
     intro f
     have hmon : ∏ a ∈ P.attach, (MvPolynomial.X (f a.1 a.2) : MvPolynomial (Fin m) ℤ) =
@@ -1703,11 +1702,11 @@ private theorem int_wronskian_eq_factorial_pow_mul_reduced {n : ℕ} (hn : 1 ≤
       MvPolynomial.C ((j.1 : ℚ) ^ d / (d.factorial : ℚ)) * U r ^ d
   have hsumμ : (∑ k : Fin m, μ k) = N := by
     simp [μ, N, mul_comm]
-  have hway1 : MvPolynomial.coeff μ M.det =
+  have hway1 : M.det.coeff μ =
       ((a : ℚ) * (superfactorial (2 * n) : ℚ)) / ((n.factorial : ℚ) ^ m) := by
     rw [← Matrix.det_transpose, Matrix.det_apply, MvPolynomial.coeff_sum]
     have hsum1 : ∑ σ : Equiv.Perm (Fin (2 * n)),
-        MvPolynomial.coeff μ (Equiv.Perm.sign σ • ∏ r : Fin (2 * n), M.transpose (σ r) r) =
+        (Equiv.Perm.sign σ • ∏ r : Fin (2 * n), M.transpose (σ r) r).coeff μ =
         (∑ σ : Equiv.Perm (Fin (2 * n)), ((Equiv.Perm.sign σ : ℤ) : ℚ) *
           ∏ k : Fin m,
             (∑ r : Fin (2 * n), if k.1 < r.1 then ((σ r).1 : ℚ) else 0) ^ n) /
@@ -1750,7 +1749,7 @@ private theorem int_wronskian_eq_factorial_pow_mul_reduced {n : ℕ} (hn : 1 ≤
         · rw [if_pos hkr, if_pos (by omega : k.1 + 1 ≤ r.1)]; simp
         · rw [if_neg hkr, if_neg (by omega : ¬ k.1 + 1 ≤ r.1)]; simp
     exact Rat.cast_injective hcast
-  have hway2 : MvPolynomial.coeff μ M.det = (reducedWronskianConst n : ℚ) := by
+  have hway2 : M.det.coeff μ = (reducedWronskianConst n : ℚ) := by
     have hdet_exp : M.det =
         ∑ d : Fin (2 * n) → Fin (N + 1),
           MvPolynomial.C (Matrix.det (fun r j : Fin (2 * n) => ((j.1 : ℚ) ^ (d r).1)) /
@@ -1800,15 +1799,13 @@ private theorem int_wronskian_eq_factorial_pow_mul_reduced {n : ℕ} (hn : 1 ≤
       have h3 : 2 * N = 2 * n * (2 * n - 1) := by dsimp only [N, m]; ring
       omega
     have hfilter : ∀ d : Fin (2 * n) → Fin (N + 1),
-        MvPolynomial.coeff μ
-          (MvPolynomial.C (Matrix.det (fun r j : Fin (2 * n) => ((j.1 : ℚ) ^ (d r).1)) /
+        (MvPolynomial.C (Matrix.det (fun r j : Fin (2 * n) => ((j.1 : ℚ) ^ (d r).1)) /
             ∏ r : Fin (2 * n), ((d r).1.factorial : ℚ)) *
-          ∏ r : Fin (2 * n), U r ^ (d r).1) =
+          ∏ r : Fin (2 * n), U r ^ (d r).1).coeff μ =
         if Function.Injective (fun r => (d r).1) ∧ ∑ r : Fin (2 * n), (d r).1 = N then
-          MvPolynomial.coeff μ
-            (MvPolynomial.C (Matrix.det (fun r j : Fin (2 * n) => ((j.1 : ℚ) ^ (d r).1)) /
+          (MvPolynomial.C (Matrix.det (fun r j : Fin (2 * n) => ((j.1 : ℚ) ^ (d r).1)) /
               ∏ r : Fin (2 * n), ((d r).1.factorial : ℚ)) *
-              ∏ r : Fin (2 * n), U r ^ (d r).1)
+              ∏ r : Fin (2 * n), U r ^ (d r).1).coeff μ
         else 0 := by
       intro d
       by_cases h : Function.Injective (fun r => (d r).1) ∧ ∑ r : Fin (2 * n), (d r).1 = N
@@ -1848,13 +1845,12 @@ private theorem int_wronskian_eq_factorial_pow_mul_reduced {n : ℕ} (hn : 1 ≤
     have hbij :
         (∑ d ∈ Finset.univ.filter (fun d : Fin (2 * n) → Fin (N + 1) =>
             Function.Injective (fun r => (d r).1) ∧ ∑ r : Fin (2 * n), (d r).1 = N),
-          MvPolynomial.coeff μ
-            (MvPolynomial.C (Matrix.det (fun r j : Fin (2 * n) => ((j.1 : ℚ) ^ (d r).1)) /
+          (MvPolynomial.C (Matrix.det (fun r j : Fin (2 * n) => ((j.1 : ℚ) ^ (d r).1)) /
               ∏ r : Fin (2 * n), ((d r).1.factorial : ℚ)) *
-            ∏ r : Fin (2 * n), U r ^ (d r).1)) =
+            ∏ r : Fin (2 * n), U r ^ (d r).1).coeff μ) =
         ∑ π : Equiv.Perm (Fin (2 * n)),
           ((Equiv.Perm.sign π : ℤ) : ℚ) *
-            MvPolynomial.coeff μ (∏ r : Fin (2 * n), U r ^ (π r).1) := by
+            (∏ r : Fin (2 * n), U r ^ (π r).1).coeff μ := by
       symm
       refine Finset.sum_bij (fun π _ r => ⟨(π r).1, by have := (π r).2; omega⟩) ?_ ?_ ?_ ?_
       · intro π _
@@ -1906,8 +1902,8 @@ private theorem int_wronskian_eq_factorial_pow_mul_reduced {n : ℕ} (hn : 1 ≤
     rw [hbij]
     have hvU : ∑ π : Equiv.Perm (Fin (2 * n)),
         ((Equiv.Perm.sign π : ℤ) : ℚ) *
-          MvPolynomial.coeff μ (∏ r : Fin (2 * n), U r ^ (π r).1) =
-        MvPolynomial.coeff μ (Matrix.vandermonde U).det := by
+          (∏ r : Fin (2 * n), U r ^ (π r).1).coeff μ =
+        (Matrix.vandermonde U).coeff μ.det := by
       rw [← Matrix.det_transpose, Matrix.det_apply, MvPolynomial.coeff_sum]
       refine Finset.sum_congr rfl fun π _ => ?_
       rcases Int.units_eq_one_or (Equiv.Perm.sign π) with hs | hs <;>
@@ -1988,9 +1984,9 @@ private theorem int_wronskian_eq_factorial_pow_mul_reduced {n : ℕ} (hn : 1 ≤
 degree-`n` coefficient `[X_0^n ⋯ X_{2n-2}^n]` of `positiveRootProd (2n - 1)`. -/
 theorem reducedWronskianConst_pos_and_coeff {n : ℕ} (hn : 1 ≤ n) :
     0 < reducedWronskianConst n ∧
-      MvPolynomial.coeff
-        (Finsupp.equivFunOnFinite.symm fun _ : Fin (2 * n - 1) => n)
-        (positiveRootProd (2 * n - 1)) = (reducedWronskianConst n : ℤ) :=
+      (positiveRootProd (2 * n - 1)).coeff
+        (Finsupp.equivFunOnFinite.symm fun _ : Fin (2 * n - 1) => n) =
+          (reducedWronskianConst n : ℤ) :=
   ⟨reducedWronskianConst_pos_aux hn, coeff_positiveRootProd_eq_reduced hn⟩
 
 /-- Alternating differential-operator Wronskian identity for OEIS A392714: for every `n ≥ 1`, all
@@ -2134,7 +2130,7 @@ theorem oeisA392714_one_and_two :
       ring
     let μ2 : Fin 3 →₀ ℕ := Finsupp.equivFunOnFinite.symm fun _ : Fin 3 => 2
     have hmon : ∀ a b c : ℕ,
-        MvPolynomial.coeff μ2 (x0 ^ a * x1 ^ b * x2 ^ c) =
+        (x0 ^ a * x1 ^ b * x2 ^ c).coeff μ2 =
           if a = 2 ∧ b = 2 ∧ c = 2 then 1 else 0 := by
       intro a b c
       let ν : Fin 3 →₀ ℕ := Finsupp.equivFunOnFinite.symm ![a, b, c]
@@ -2156,7 +2152,7 @@ theorem oeisA392714_one_and_two :
       by_cases habc : a = 2 ∧ b = 2 ∧ c = 2
       · rw [if_pos (hiff.mpr habc), if_pos habc]
       · rw [if_neg (fun h => habc (hiff.mp h)), if_neg habc]
-    change (reducedWronskianConst 2 : ℤ) = MvPolynomial.coeff μ2 (positiveRootProd 3) at hc
+    change (reducedWronskianConst 2 : ℤ) = (positiveRootProd 3).coeff μ2 at hc
     rw [hp, hexp] at hc
     simp only [MvPolynomial.coeff_add, MvPolynomial.coeff_C_mul] at hc
     have h1 := hmon 2 2 2
@@ -4152,8 +4148,8 @@ theorem signedSum_perm_quotient_fiber {n : ℕ} (hn : 1 ≤ n) (c : Fin (2 * n -
     else 0 := by
   let m := 2 * n - 2
   let μ : Fin m →₀ ℕ := Finsupp.equivFunOnFinite.symm c
-  have hpoly := congrArg (MvPolynomial.coeff μ) (quotientPoly_eq_prod hn)
-  have hlhs : MvPolynomial.coeff μ (quotientPoly n) =
+  have hpoly := congrArg (fun p => p.coeff μ) (quotientPoly_eq_prod hn)
+  have hlhs : (quotientPoly n).coeff μ =
       ∑ τ ∈ Finset.univ.filter (fun τ : Equiv.Perm (Fin (2 * n - 1)) =>
           ∀ k : Fin m, permPrefixSum (2 * n - 1) τ (k.1 + 1) / n = c k),
         (Equiv.Perm.sign τ : ℤ) := by
@@ -4176,9 +4172,8 @@ theorem signedSum_perm_quotient_fiber {n : ℕ} (hn : 1 ≤ n) (c : Fin (2 * n -
     by_cases h : ∀ k : Fin m, permPrefixSum (2 * n - 1) τ (k.1 + 1) / n = c k
     · rw [if_pos (hiff.mpr h), if_pos h, mul_one]
     · rw [if_neg (fun he => h (hiff.mp he)), if_neg h, mul_zero]
-  have hrhs : MvPolynomial.coeff μ
-      (∏ k : Fin m, ((MvPolynomial.X k : MvPolynomial (Fin m) ℤ) ^ (k.1 + 1) -
-        MvPolynomial.X k ^ k.1)) =
+  have hrhs : (∏ k : Fin m, ((MvPolynomial.X k : MvPolynomial (Fin m) ℤ) ^ (k.1 + 1) -
+        MvPolynomial.X k ^ k.1)).coeff μ =
       if ∀ k : Fin m, c k = k.1 ∨ c k = k.1 + 1 then
         (-1 : ℤ) ^ (∑ k : Fin m, (k.1 + 1 - c k))
       else 0 := by
@@ -4190,9 +4185,8 @@ theorem signedSum_perm_quotient_fiber {n : ℕ} (hn : 1 ≤ n) (c : Fin (2 * n -
       simp_rw [sub_eq_add_neg]; exact Finset.prod_add _ _ _
     rw [hsub_p, MvPolynomial.coeff_sum]
     have hterm : ∀ A ∈ (Finset.univ : Finset (Fin m)).powerset,
-        MvPolynomial.coeff μ
-          ((∏ k ∈ A, (MvPolynomial.X k : MvPolynomial (Fin m) ℤ) ^ (k.1 + 1)) *
-           (∏ k ∈ Finset.univ \ A, -((MvPolynomial.X k : MvPolynomial (Fin m) ℤ) ^ k.1))) =
+        ((∏ k ∈ A, (MvPolynomial.X k : MvPolynomial (Fin m) ℤ) ^ (k.1 + 1)) *
+           (∏ k ∈ Finset.univ \ A, -((MvPolynomial.X k : MvPolynomial (Fin m) ℤ) ^ k.1))).coeff μ =
         if ∀ k : Fin m, c k = (if k ∈ A then k.1 + 1 else k.1) then
           (-1 : ℤ) ^ (Finset.univ \ A).card
         else 0 := by
@@ -5170,7 +5164,7 @@ theorem oeisA392714_three : oeisA392714 3 = 90 ∧ reducedWronskianConst 3 = 400
     let μ3 : Fin 5 →₀ ℕ := Finsupp.equivFunOnFinite.symm fun _ : Fin 5 => 3
     let μ2 : Fin 5 →₀ ℕ := Finsupp.equivFunOnFinite.symm fun _ : Fin 5 => 2
     let μ1 : Fin 5 →₀ ℕ := Finsupp.equivFunOnFinite.symm fun _ : Fin 5 => 1
-    have hshift : MvPolynomial.coeff μ3 (positiveRootProd 5) = MvPolynomial.coeff μ2 Q := by
+    have hshift : (positiveRootProd 5).coeff μ3 = Q.coeff μ2 := by
       have hmon1 : (∏ k : Fin 5, (MvPolynomial.X k : MvPolynomial (Fin 5) ℤ)) =
           MvPolynomial.monomial μ1 1 := by
         rw [MvPolynomial.monomial_eq, map_one, one_mul, Finsupp.prod_fintype _ _ (by simp)]
@@ -5242,21 +5236,21 @@ theorem oeisA392714_three : oeisA392714 3 = 90 ∧ reducedWronskianConst 3 = 400
         · rw [if_neg he, if_neg (fun h => he h.2)]
     let G : Finset (Fin 5 → ℤ) := Fintype.piFinset fun _ : Fin 5 => T
     have hlhs : ∑ u ∈ G, (∏ k : Fin 5, K (u k)) * MvPolynomial.eval u Q =
-        32 * MvPolynomial.coeff μ2 Q := by
+        32 * Q.coeff μ2 := by
       have hexp : ∀ u : Fin 5 → ℤ, MvPolynomial.eval u Q =
-          ∑ ν ∈ Q.support, MvPolynomial.coeff ν Q * ∏ k : Fin 5, u k ^ ν k := by
+          ∑ ν ∈ Q.support, Q.coeff ν * ∏ k : Fin 5, u k ^ ν k := by
         intro u
         rw [MvPolynomial.eval_eq']
       simp_rw [hexp, Finset.mul_sum]
       rw [Finset.sum_comm]
       have hnu : ∀ ν ∈ Q.support,
           ∑ u ∈ G, (∏ k : Fin 5, K (u k)) *
-            (MvPolynomial.coeff ν Q * ∏ k : Fin 5, u k ^ ν k) =
-          if ν = μ2 then 32 * MvPolynomial.coeff μ2 Q else 0 := by
+            (Q.coeff ν * ∏ k : Fin 5, u k ^ ν k) =
+          if ν = μ2 then 32 * Q.coeff μ2 else 0 := by
         intro ν hν
         have h1 : ∀ u ∈ G, (∏ k : Fin 5, K (u k)) *
-            (MvPolynomial.coeff ν Q * ∏ k : Fin 5, u k ^ ν k) =
-            MvPolynomial.coeff ν Q * ∏ k : Fin 5, (K (u k) * u k ^ ν k) := fun u _ => by
+            (Q.coeff ν * ∏ k : Fin 5, u k ^ ν k) =
+            Q.coeff ν * ∏ k : Fin 5, (K (u k) * u k ^ ν k) := fun u _ => by
           rw [mul_left_comm, ← Finset.prod_mul_distrib]
         rw [Finset.sum_congr rfl h1, ← Finset.mul_sum,
           Finset.sum_prod_piFinset T (fun k t => K t * t ^ ν k)]
@@ -5354,7 +5348,7 @@ theorem oeisA392714_three : oeisA392714 3 = 90 ∧ reducedWronskianConst 3 = 400
       rw [hfold, hT, hbm1, hb0, hbp1]
       norm_num
     have hc3 := (coeff_positiveRootProd_eq_reduced (n := 3) (by omega)).symm
-    change (reducedWronskianConst 3 : ℤ) = MvPolynomial.coeff μ3 (positiveRootProd 5) at hc3
+    change (reducedWronskianConst 3 : ℤ) = (positiveRootProd 5).coeff μ3 at hc3
     rw [hshift] at hc3
     have h32 : 32 * (reducedWronskianConst 3 : ℤ) = 12800 := by
       rw [hc3, ← hlhs, hrhs]

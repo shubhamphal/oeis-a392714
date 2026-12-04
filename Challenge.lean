@@ -8,6 +8,7 @@ public import Mathlib.NumberTheory.Wilson
 public import Mathlib.RingTheory.RootsOfUnity.Complex
 
 @[expose] public section
+set_option maxSynthPendingDepth 3
 
 namespace OeisA392714
 
@@ -81,9 +82,9 @@ noncomputable def quotientPoly (n : ℕ) : MvPolynomial (Fin (2 * n - 2)) ℤ :=
 
 theorem reducedWronskianConst_pos_and_coeff {n : ℕ} (hn : 1 ≤ n) :
     0 < reducedWronskianConst n ∧
-      MvPolynomial.coeff
-        (Finsupp.equivFunOnFinite.symm fun _ : Fin (2 * n - 1) => n)
-        (positiveRootProd (2 * n - 1)) = (reducedWronskianConst n : ℤ) := by
+      (positiveRootProd (2 * n - 1)).coeff
+        (Finsupp.equivFunOnFinite.symm fun _ : Fin (2 * n - 1) => n) =
+          (reducedWronskianConst n : ℤ) := by
   sorry
 
 theorem alternatingDiffOp_eq_wronskian {n : ℕ} (hn : 1 ≤ n)
