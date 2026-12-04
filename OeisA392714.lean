@@ -1903,7 +1903,7 @@ private theorem int_wronskian_eq_factorial_pow_mul_reduced {n : ℕ} (hn : 1 ≤
     have hvU : ∑ π : Equiv.Perm (Fin (2 * n)),
         ((Equiv.Perm.sign π : ℤ) : ℚ) *
           (∏ r : Fin (2 * n), U r ^ (π r).1).coeff μ =
-        (Matrix.vandermonde U).coeff μ.det := by
+        (Matrix.vandermonde U).det.coeff μ := by
       rw [← Matrix.det_transpose, Matrix.det_apply, MvPolynomial.coeff_sum]
       refine Finset.sum_congr rfl fun π _ => ?_
       rcases Int.units_eq_one_or (Equiv.Perm.sign π) with hs | hs <;>
