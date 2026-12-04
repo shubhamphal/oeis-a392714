@@ -1,0 +1,223 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Exact p-adic Valuation, Leading Residue, and Quotient-Polynomial Factorization for OEIS A392714"
+  description: >-
+    Complete, self-contained Lean 4 resolution of the p-adic valuation
+    conjecture on OEIS A392714 (Kian Shah, July 5, 2026; Kian C. Shah and
+    Arthemy V. Kiselev, arXiv:2605.11137 and arXiv:2610.08636), together with
+    the exact leading p-adic residue of a(p)/p^(p-1), a master multivariate
+    quotient-polynomial factorization over the symmetric group S_{2n-1},
+    quotient-fiber localization on late-growing permutations, and the companion
+    AMS LaTeX paper in paper/oeis_a392714.tex. Over six Mathlib imports, for
+    every integer n >= 1 we prove the universal smooth alternating differential
+    operator Wronskian identity summing over S_{2n} to a(n) * Wr(w) * D^n f
+    (originally discovered algebraically by Askar Dzhumadil'daev in 2014 and
+    studied by Arthemy V. Kiselev and by Kian C. Shah and Arthemy V. Kiselev),
+    existence, uniqueness, and strict positivity a(n) > 0, the late-growing
+    falling-factorial formula a(n) * G(2n) = L(n), the exponential Vandermonde
+    identity, and the balanced-interval factorization
+    a(n) * G(2n) = (n!)^(2n-1) * D(n) with D(n) > 0 equal to the uniform
+    degree-n coefficient of the type-A positive-root product. Via discrete
+    Fourier floor filtering over complex n-th roots of unity, adjacent
+    Vandermonde cancellation, multiplicative degree pinching, non-adjacent
+    block-tiling classification, and telescoping partial-fraction summation, we
+    prove that sum_{tau in S_{2n-1}} sgn(tau) prod_{k=1}^{2n-2}
+    X_k^(floor(S_k(tau)/n)) = prod_{k=1}^{2n-2} (X_k^k - X_k^(k-1)) for every
+    n >= 1, deduce complete signed vanishing of every non-unit excess-quotient
+    fiber on Phi_n and sum_{sigma in Phi_n} sgn(sigma) prod_{k=1}^{2n-1}
+    floor(E_k(sigma)/n) = (-1)^(n-1), and combine with Wilson's theorem to
+    prove p^(p-1) | a(p), (a(p)/p^(p-1)) * G(p)^2 == 1 (mod p),
+    v_p(a(p)) = p - 1, and D(p) == 1 (mod p) for every prime p, along with
+    a(1) = 1, a(2) = 2, a(3) = 90 and D(1) = 1, D(2) = 3, D(3) = 400.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B83", "05A05", "11A07", "05A15", "15A15", "47E05"]
+
+sources:
+  - title: "Exact p-adic Valuation, Leading Residue, and Quotient-Polynomial Factorization for OEIS A392714"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/oeis_a392714.tex"
+    relationship: "other"
+    note: "Original unconditional proof that v_p(a(p)) = p - 1, (a(p)/p^(p-1)) * G(p)^2 == 1 (mod p), and D(p) == 1 (mod p) for every prime p, via the master multivariate quotient-polynomial factorization over S_{2n-1} and complete non-unit quotient-fiber annihilation on late-growing permutations Phi_n, together with a self-contained smooth alternating differential-operator characterization and positive-root balanced-interval factorization for all n >= 1; formalized in OeisA392714.lean with AMS paper paper/oeis_a392714.{tex,pdf}."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "OEIS A392714: a(n) is the positive integer such that Sum_{sigma in S_{2n}} sign(sigma) * w_{sigma(1)}*D^n o w_{sigma(2)}*D^n o ... o w_{sigma(2n)}*D^n = a(n) * Wronskian(w_1,...,w_{2n}) * D^n, where D = d/dx and w_1,...,w_{2n} are smooth functions on the real line."
+    authors:
+      - "Kian Shah"
+    type: "website"
+    location: "https://oeis.org/A392714"
+    relationship: "background"
+    note: "Source OEIS sequence A392714 (authored July 5, 2026, published July 20, 2026, revision 41 of October 11, 2026, offset 1, with b392714.txt terms 1..15 including terms 1..13 from Sean A. Irvine; see also companion preprints arXiv:2605.11137 and arXiv:2610.08636 by Kian C. Shah and Arthemy V. Kiselev, prior parity preprint arXiv:2610.35779 by Kian C. Shah and Arthemy V. Kiselev, J. Phys.: Conf. Ser. 3152 (2025), 012044 by Arthemy V. Kiselev, and earlier algebraic introduction by Askar Dzhumadil'daev, Lett. Math. Phys. 104 (2014), 849-869), stating the open conjecture that the p-adic valuation of a(p) equals p - 1 for every prime p."
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Complete, self-contained proof over six Mathlib imports of all 20 exported
+    theorems: (1) reducedWronskianConst_pos_and_coeff;
+    (2) alternatingDiffOp_eq_wronskian;
+    (3) oeisA392714_mul_superfactorial_eq_lateGrowingRawSum;
+    (4) oeisA392714_mul_superfactorial_eq_factorial_pow_mul_reduced;
+    (5) oeisA392714_pos; (6) isWronskianConst_iff;
+    (7) existsUnique_isWronskianConst; (8) exponential_vandermonde_identity;
+    (9) factorial_pow_le_padicValNat_mul_superfactorial;
+    (10) oeisA392714_one_and_two; (11) quotientPoly_eq_prod;
+    (12) signedSum_perm_quotient_fiber;
+    (13) signedSum_lateGrowing_quotient_fiber;
+    (14) signedSum_lateGrowing_prod_quotient; (15) lateGrowing_even_sub_odd;
+    (16) lateGrowing_signed_floor_prod;
+    (17) oeisA392714_prime_dvd_and_leading_modEq;
+    (18) padicValNat_oeisA392714_prime; (19) reducedWronskianConst_modEq_one;
+    and (20) oeisA392714_three.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: "Gemini multi-agent system performing mathematical proof discovery, Lean 4 formalization, independent referee and comparator verification, and companion AMS LaTeX paper authoring."
+      cost:
+        wall_time: "approximately 90 minutes end-to-end"
+        spend_usd: "not tracked"
+        hardware: "cloud compute"
+      prompting_notes: "Problem sourced from OEIS A392714 (Kian Shah, July 5, 2026; Kian C. Shah and Arthemy V. Kiselev, 2026); formalized directly over six Mathlib imports without sorry, decide tactic, native_decide, heartbeat overrides, or custom axioms, and audited independently."
+  spend_usd: "not tracked"
+  notes: "Human author directed problem selection, prior-art verification, and submission review; Gemini agents discovered the root-of-unity Vandermonde cancellation, degree-pinching, and telescoping partial-fraction proof of the master quotient-polynomial factorization over S_{2n-1} together with the exact leading p-adic congruence and truncated-exponential positive-root factorization, wrote OeisA392714.lean, and prepared paper/oeis_a392714.tex."
+
+fidelity:
+  divergences: >-
+    None. weightedDerivComp, alternatingDiffOp, wronskian, and IsWronskianConst
+    directly formalize the defining smooth alternating differential-operator
+    Wronskian identity of OEIS A392714 over ContDiff real-valued functions
+    using 0-indexed Fin (2 * n) with w_{sigma(0)} D^n outermost and
+    wronskian n w x = det (fun i j => iteratedDeriv i.1 (w j) x), which yields
+    a strictly positive integer constant oeisA392714 n > 0 for every n >= 1
+    (existsUnique_isWronskianConst and isWronskianConst_iff), certified against
+    oeisA392714 1 = 1, oeisA392714 2 = 2, and oeisA392714 3 = 90; and
+    padicValNat_oeisA392714_prime proves verbatim that
+    padicValNat p (oeisA392714 p) = p - 1 for every prime p.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: "Verified via the Lean 4 kernel and comparator across all 20 exported theorems (zero sorry, zero decide tactic or native_decide, zero maxHeartbeats overrides, strictly standard axioms propext, Classical.choice, and Quot.sound), verbatim fidelity and numerical validation against live OEIS A392714 (including all 15 tabulated terms of b392714.txt and all primes p <= 13), independent verification of the differential-operator identity, all quotient fibers for n <= 5, and the master polynomial factorization, and programmatic declaration-level alignment check against paper/oeis_a392714.tex."
+
+alignment:
+  namespace: "OeisA392714"
+  statements:
+    - source: "Theorem 1.5(iii) and Lemma 3.2 (paper/oeis_a392714.tex); strict positivity and positive-root monomial representation of D(n)"
+      lean: "OeisA392714.reducedWronskianConst_pos_and_coeff"
+      module: "OeisA392714"
+      status: "proved"
+      note: "Proves 0 < reducedWronskianConst n and equates the uniform degree-n coefficient of positiveRootProd (2 * n - 1) to reducedWronskianConst n for every n >= 1."
+    - source: "Theorem 1.5(i) (paper/oeis_a392714.tex); universal smooth alternating differential-operator Wronskian identity"
+      lean: "OeisA392714.alternatingDiffOp_eq_wronskian"
+      module: "OeisA392714"
+      status: "proved"
+      note: "Proves alternatingDiffOp n w f x = oeisA392714 n * wronskian n w x * iteratedDeriv n f x for all smooth w_i, f on R and all n >= 1."
+    - source: "Theorem 1.5(i) (paper/oeis_a392714.tex); late-growing falling-factorial formula"
+      lean: "OeisA392714.oeisA392714_mul_superfactorial_eq_lateGrowingRawSum"
+      module: "OeisA392714"
+      status: "proved"
+      note: "Proves (oeisA392714 n : Z) * (superfactorial (2 * n) : Z) = lateGrowingRawSum n for every n >= 1."
+    - source: "Theorem 1.5(iii) and Proposition 3.1 (paper/oeis_a392714.tex); balanced-interval factorial-power factorization"
+      lean: "OeisA392714.oeisA392714_mul_superfactorial_eq_factorial_pow_mul_reduced"
+      module: "OeisA392714"
+      status: "proved"
+      note: "Proves oeisA392714 n * superfactorial (2 * n) = (n!)^(2 * n - 1) * reducedWronskianConst n for every n >= 1."
+    - source: "Theorem 1.5(i) and (iii) (paper/oeis_a392714.tex); strict positivity of a(n)"
+      lean: "OeisA392714.oeisA392714_pos"
+      module: "OeisA392714"
+      status: "proved"
+      note: "Proves 0 < oeisA392714 n for every n >= 1."
+    - source: "Theorem 1.5(i) (paper/oeis_a392714.tex); equivalence between IsWronskianConst and oeisA392714"
+      lean: "OeisA392714.isWronskianConst_iff"
+      module: "OeisA392714"
+      status: "proved"
+      note: "Proves IsWronskianConst n m iff m = oeisA392714 n for every n >= 1."
+    - source: "Theorem 1.5(i) (paper/oeis_a392714.tex); unique existence of the positive Wronskian constant"
+      lean: "OeisA392714.existsUnique_isWronskianConst"
+      module: "OeisA392714"
+      status: "proved"
+      note: "Proves there exists a unique natural number m satisfying IsWronskianConst n m for every n >= 1."
+    - source: "Theorem 1.5(ii) (paper/oeis_a392714.tex); exponential-weight Vandermonde identity (after Dzhumadil'daev, 2014)"
+      lean: "OeisA392714.exponential_vandermonde_identity"
+      module: "OeisA392714"
+      status: "proved"
+      note: "Proves the alternating suffix-sum n-th power identity equals oeisA392714 n times the Vandermonde product of v in R^(2n) for every n >= 1."
+    - source: "Theorem 1.5(iii) (paper/oeis_a392714.tex); general prime-adic valuation lower bound"
+      lean: "OeisA392714.factorial_pow_le_padicValNat_mul_superfactorial"
+      module: "OeisA392714"
+      status: "proved"
+      note: "Proves (2 * n - 1) * padicValNat q (n!) <= padicValNat q (oeisA392714 n) + padicValNat q (superfactorial (2 * n)) for every n >= 1 and prime q."
+    - source: "Theorem 1.5(v) (paper/oeis_a392714.tex); exact first and second terms of a(n) and D(n)"
+      lean: "OeisA392714.oeisA392714_one_and_two"
+      module: "OeisA392714"
+      status: "proved"
+      note: "Proves oeisA392714 1 = 1, oeisA392714 2 = 2, reducedWronskianConst 1 = 1, and reducedWronskianConst 2 = 3."
+    - source: "Theorem 1.3 (paper/oeis_a392714.tex); master multivariate quotient-polynomial factorization over S_{2n-1}"
+      lean: "OeisA392714.quotientPoly_eq_prod"
+      module: "OeisA392714"
+      status: "proved"
+      note: "Proves quotientPoly n = prod_{k : Fin (2 * n - 2)} (X_k^(k + 1) - X_k^k) in MvPolynomial (Fin (2 * n - 2)) Z for every n >= 1."
+    - source: "Theorem 1.3 (paper/oeis_a392714.tex); signed prefix-quotient fiber formula on S_{2n-1}"
+      lean: "OeisA392714.signedSum_perm_quotient_fiber"
+      module: "OeisA392714"
+      status: "proved"
+      note: "Evaluates the signed sum of permutations in S_{2n-1} with prescribed prefix-sum quotients c_k in {k, k + 1} (0-indexed) and proves vanishing outside that hypercube."
+    - source: "Theorem 1.4(i) (paper/oeis_a392714.tex); excess-quotient fiber localization on late-growing permutations"
+      lean: "OeisA392714.signedSum_lateGrowing_quotient_fiber"
+      module: "OeisA392714"
+      status: "proved"
+      note: "Proves that the signed sum over sigma in lateGrowingPerms n with excess-quotient profile q equals (-1)^(n - 1) if q is identically 1 and 0 otherwise."
+    - source: "Theorem 1.4(ii) (paper/oeis_a392714.tex); universal multiplicative excess-quotient identity on Phi_n"
+      lean: "OeisA392714.signedSum_lateGrowing_prod_quotient"
+      module: "OeisA392714"
+      status: "proved"
+      note: "Proves sum_{sigma in Phi_n} sgn(sigma) prod_{k=1}^{2n-1} g_k(floor(E_k(sigma)/n)) = (-1)^(n - 1) prod_{k=1}^{2n-1} g_k(1) over any commutative ring R for every n >= 1."
+    - source: "Equation (1.16) (paper/oeis_a392714.tex); signed parity difference of late-growing permutations (after Shah and Kiselev, arXiv:2610.35779)"
+      lean: "OeisA392714.lateGrowing_even_sub_odd"
+      module: "OeisA392714"
+      status: "proved"
+      note: "Recovers sum_{sigma in Phi_n} sgn(sigma) = |Phi_n^+| - |Phi_n^-| = (-1)^(n - 1) for every n >= 1 as the constant-weight specialization of signedSum_lateGrowing_prod_quotient."
+    - source: "Theorem 1.4(iii) (paper/oeis_a392714.tex); universal signed excess-floor-product identity on Phi_n"
+      lean: "OeisA392714.lateGrowing_signed_floor_prod"
+      module: "OeisA392714"
+      status: "proved"
+      note: "Proves sum_{sigma in Phi_n} sgn(sigma) prod_{k=1}^{2n-1} floor(E_k(sigma)/n) = (-1)^(n - 1) for every n >= 1."
+    - source: "Theorem 1.2(i) (paper/oeis_a392714.tex); divisibility and exact leading residue class of a(p)/p^(p-1) modulo p"
+      lean: "OeisA392714.oeisA392714_prime_dvd_and_leading_modEq"
+      module: "OeisA392714"
+      status: "proved"
+      note: "Proves p^(p - 1) | oeisA392714 p, not (p^p | oeisA392714 p), and (oeisA392714 p / p^(p - 1)) * (superfactorial p)^2 == 1 (mod p) for every prime p."
+    - source: "Theorem 1.2(ii) (paper/oeis_a392714.tex); resolution of the OEIS A392714 p-adic valuation conjecture"
+      lean: "OeisA392714.padicValNat_oeisA392714_prime"
+      module: "OeisA392714"
+      status: "proved"
+      note: "Proves padicValNat p (oeisA392714 p) = p - 1 for every prime p, resolving the open conjecture of Kian Shah (OEIS A392714) and Kian C. Shah and Arthemy V. Kiselev."
+    - source: "Theorem 1.5(iv) (paper/oeis_a392714.tex); unit congruence modulo p for the reduced constant D(p)"
+      lean: "OeisA392714.reducedWronskianConst_modEq_one"
+      module: "OeisA392714"
+      status: "proved"
+      note: "Proves reducedWronskianConst p == 1 (mod p) for every prime p."
+    - source: "Theorem 1.5(v) (paper/oeis_a392714.tex); exact third terms a(3) = 90 and D(3) = 400"
+      lean: "OeisA392714.oeisA392714_three"
+      module: "OeisA392714"
+      status: "proved"
+      note: "Proves oeisA392714 3 = 90 and reducedWronskianConst 3 = 400."

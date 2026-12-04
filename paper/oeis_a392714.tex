@@ -1,0 +1,1578 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+
+\setlength{\textwidth}{6.1in}
+\setlength{\textheight}{8.6in}
+\setlength{\oddsidemargin}{0.2in}
+\setlength{\evensidemargin}{0.2in}
+\setlength{\topmargin}{0.0in}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\leandecl}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\Wr}{\mathrm{Wr}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\ins}{\mathrm{ins}}
+\newcommand{\rev}{\mathrm{rev}}
+\newcommand{\unif}{\mathrm{unif}}
+\newcommand{\sltwo}{\mathrm{sl}(2)}
+
+\title[Exact $p$-adic Valuation and Quotient Factorization for OEIS A392714]{Exact $p$-adic Valuation, Leading Residue, and Quotient-Polynomial Factorization for OEIS A392714}
+
+\author{Shubham Milind Phal}
+\author{Gemini (Google DeepMind)}
+
+\subjclass[2020]{Primary 11B83, 05A05; Secondary 11A07, 05A15, 15A15, 47E05}
+
+\keywords{Alternating differential operators, Wronskian determinant,
+late-growing permutations, $p$-adic valuation, Wilson congruence, Vandermonde
+determinant, roots of unity, positive-root product, Barnes $G$-function,
+OEIS A392714, OEIS A147681}
+
+\begin{document}
+
+\begin{abstract}
+For each integer $n \ge 1$, the alternating sum of the $(2n)!$ compositions of
+$2n$ weighted $n$-th order differential operators $w_i D^n$ ($D = d/dx$) acting
+on smooth real-valued functions collapses to a positive integer multiple
+$a(n)\,\Wr(w_1,\ldots,w_{2n})\,D^n$ of the Wronskian of the weights
+$w_1,\ldots,w_{2n}$. The integer sequence $a(n)$ starts with $1$, $2$, $90$,
+$586656$, $1915103977500$, $7886133184567796056800$, and forms
+entry A392714 in the On-Line Encyclopedia of Integer Sequences (first studied
+algebraically as the $2n$-commutator constant $\lambda_n$ by Askar
+Dzhumadil'daev in 2014 and entered in OEIS by Kian Shah on July 5, 2026
+following work of Arthemy V. Kiselev and of Kian C. Shah and Arthemy V.
+Kiselev). Evaluating the identity on the monomial basis $1, x, \ldots, x^{2n-1}$
+expresses $a(n)\prod_{k=0}^{2n-1} k!$ as a signed sum of falling-factorial
+products $E_k(\sigma)!/(E_k(\sigma)-n)!$ over the set $\Phi_n$ of late-growing
+permutations in $S_{2n}$. For every prime $p$, Kian C. Shah and Arthemy V.
+Kiselev proved that $p^{p-1} \mid a(p)$ and conjectured (recorded on
+OEIS A392714) that the $p$-adic valuation $v_p(a(p))$ equals $p - 1$.
+
+We prove this conjecture unconditionally for all primes $p$ and determine the
+exact leading $p$-adic residue of $a(p)$: setting
+$G(m) = \prod_{k=0}^{m-1} k!$, we establish $p^{p-1} \mid a(p)$,
+$(a(p)/p^{p-1})\,G(p)^2 \equiv 1 \pmod{p}$, and hence $v_p(a(p)) = p - 1$.
+The core ingredient is a multivariate quotient-polynomial factorization over
+$S_{2n-1}$: for every integer $n \ge 1$,
+\[
+  \sum_{\tau \in S_{2n-1}} \sgn(\tau)
+    \prod_{k=1}^{2n-2} X_k^{\lfloor S_k(\tau)/n \rfloor}
+  = \prod_{k=1}^{2n-2} \bigl(X_k^k - X_k^{k-1}\bigr),
+\]
+where $S_k(\tau) = \sum_{j=1}^k \tau(j)$ for $\tau$ permuting
+$\{1,\ldots,2n-1\}$. We prove this factorization by discrete Fourier filtering
+over complex $n$-th roots of unity, exact cancellation against adjacent
+Vandermonde differences, multiplicative degree pinching, a non-adjacent
+block-tiling classification, and telescoping partial-fraction summation.
+Extracting monomial coefficients yields signed vanishing of every non-unit
+excess-quotient fiber on $\Phi_n$ and the identity
+$\sum_{\sigma \in \Phi_n} \sgn(\sigma)\prod_{k=1}^{2n-1}
+\lfloor E_k(\sigma)/n \rfloor = (-1)^{n-1}$ for all $n \ge 1$ (recovering at
+$X_k = 1$ the parity difference $|\Phi_n^+| - |\Phi_n^-| = (-1)^{n-1}$). Since
+$p \le E_k(\sigma) \le p(p+1)/2 < p^2$ on $\Phi_p$ for every prime $p$,
+Wilson's theorem reduces
+$E_k(\sigma)!/(p(E_k(\sigma)-p)!) \equiv -\lfloor E_k(\sigma)/p \rfloor
+\pmod{p}$ and converts the reduced falling-factorial sum into the nonzero
+signed floor product. We also give a self-contained proof of the smooth
+operator identity and strict positivity $a(n) \ge 1$ via a polynomial
+Cauchy--Binet factorization $a(n)\,G(2n) = (n!)^{2n-1} D(n)$, where
+$D(n) = [u_1^n \ldots u_{2n-1}^n]\prod_{1 \le i \le j \le 2n-1}
+(u_i + \ldots + u_j) \ge 1$ satisfies $D(p) \equiv 1 \pmod{p}$ for all primes
+$p$. All definitions and proofs are formalized and verified in Lean~4 with
+Mathlib.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main results}\label{sec:intro}
+
+\subsection{The alternating Wronskian constant and Shah's \texorpdfstring{$p$}{p}-adic conjecture}\label{subsec:problem}
+
+Let $n \ge 1$ be an integer, let $D = d/dx$ denote differentiation on the real
+line $\mathbb{R}$, and let $w_0,\ldots,w_{2n-1}, f \in C^\infty(\mathbb{R})$ be
+smooth real-valued functions. We adopt zero-based indices $0,\ldots,2n-1$ to
+match standard Wronskian indexing and our Lean~4 formalization; relabeling to
+$1,\ldots,2n$ leaves every symmetric-group sum and determinant unchanged.
+Consider the alternating sum of the $(2n)!$ compositions of the weighted $n$-th
+order differential operators $w_i D^n$,
+\begin{equation}\label{eq:alt-op}
+  \mathcal{A}_n(w_0,\ldots,w_{2n-1})(f)
+  = \sum_{\sigma \in S_{2n}} \sgn(\sigma)\,
+    \bigl(w_{\sigma(0)} D^n \circ w_{\sigma(1)} D^n \circ \ldots
+      \circ w_{\sigma(2n-1)} D^n\bigr)(f),
+\end{equation}
+where $(g D^n)(h)(x) = g(x)\,(D^n h)(x)$ and $w_{\sigma(0)} D^n$ acts
+outermost, together with the Wronskian determinant
+\begin{equation}\label{eq:wronskian}
+  \Wr_n(w_0,\ldots,w_{2n-1})(x)
+  = \det_{0 \le i,j < 2n}\bigl((D^i w_j)(x)\bigr).
+\end{equation}
+Although each individual summand in \eqref{eq:alt-op} has differential order
+$2n^2$ in $f$, the operator $\mathcal{A}_n(w_0,\ldots,w_{2n-1})$ collapses
+identically to an integer multiple of $\Wr_n(w_0,\ldots,w_{2n-1})\,D^n$: there
+exists a unique positive integer $a(n)$ such that
+\begin{equation}\label{eq:collapse}
+  \mathcal{A}_n(w_0,\ldots,w_{2n-1})(f)(x)
+  = a(n)\,\Wr_n(w_0,\ldots,w_{2n-1})(x)\,(D^n f)(x)
+\end{equation}
+for all smooth $w_0,\ldots,w_{2n-1}, f \in C^\infty(\mathbb{R})$ and all
+$x \in \mathbb{R}$. Reversing the composition order so that $w_{\sigma(0)} D^n$
+acts innermost reverses the permutation of the $2n$ weights and multiplies the
+right-hand side of \eqref{eq:collapse} by the sign $(-1)^n$ of the reversal
+permutation in $S_{2n}$; under the convention \eqref{eq:alt-op}--\eqref{eq:wronskian},
+the constant $a(n)$ is strictly positive for every $n \ge 1$. When $n = 1$,
+identity \eqref{eq:collapse} reduces to the Lie bracket of two smooth vector
+fields on $\mathbb{R}$,
+\[
+  w_0 D(w_1 D f) - w_1 D(w_0 D f) = \bigl(w_0(D w_1) - w_1(D w_0)\bigr)\,D f,
+\]
+giving $a(1) = 1$. The first six terms are
+\begin{align*}
+  a(1) &= 1, & a(2) &= 2, & a(3) &= 90, \\
+  a(4) &= 586656, & a(5) &= 1915103977500, &
+  a(6) &= 7886133184567796056800.
+\end{align*}
+
+The operator collapse \eqref{eq:collapse} and the integer sequence
+$\lambda_n = a(n)$ were first discovered in the setting of $N$-commutators on
+the Weyl algebra by Askar Dzhumadil'daev \cite{Dzh14}, who proved that the
+$2n$-commutator of $n$-th order differential operators extracts the Wronskian
+multiplied by $\lambda_n$, derived an exponential-weight Vandermonde quotient
+representation for $\lambda_n$, and computed $\lambda_n$ for $1 \le n \le 6$,
+without studying the $p$-adic valuations of $\lambda_n$. Independently, in the
+study of Wronskians as $N$-ary brackets in finite-dimensional analogues of
+$\sltwo$, Arthemy V. Kiselev \cite{Kis25} and Kian C. Shah and Arthemy V.
+Kiselev \cite{SK26a,SK26b} rediscovered and investigated the constants $a(n)$,
+and on July 5, 2026 Kian Shah recorded the sequence in the On-Line Encyclopedia
+of Integer Sequences as A392714 \cite{Sha26}, with tabulated terms for
+$1 \le n \le 15$ (including $1 \le n \le 13$ computed by Sean A. Irvine).
+
+Evaluating \eqref{eq:collapse} on the monomial weights $w_j(x) = x^j$
+($0 \le j < 2n$) and test function $f(x) = x^n$, whose Wronskian at $x = 0$ is
+the Barnes superfactorial
+\begin{equation}\label{eq:superfac}
+  G(2n) = \prod_{k=0}^{2n-1} k!,
+\end{equation}
+yields a combinatorial formula for $a(n)$ \cite{Sha26,SK26a,SK26b}. For
+$\sigma \in S_{2n}$ (permuting $\{0,1,\ldots,2n-1\}$) and
+$1 \le k \le 2n - 1$, define the reverse partial sum and late-growing excess
+\begin{equation}\label{eq:rev-excess}
+  R_k(\sigma) = \sum_{j=0}^{k-1} \sigma(2n - 1 - j),
+  \qquad
+  E_k(\sigma) = R_k(\sigma) - (k - 1)n,
+\end{equation}
+and let $\Phi_n$ be the finite set of \emph{late-growing permutations}
+\begin{equation}\label{eq:phi}
+  \Phi_n = \bigl\{\sigma \in S_{2n} : \sigma(0) = 0 \text{ and }
+    E_k(\sigma) \ge n \text{ for all } 1 \le k \le 2n - 1\bigr\}.
+\end{equation}
+Under the bijection from $\{\sigma \in S_{2n} : \sigma(0) = 0\}$ to
+permutations $\tau$ of $\{1,\ldots,2n-1\}$ sending $\sigma$ to
+$\tau(j) = \sigma(2n - j)$ for $1 \le j \le 2n - 1$, the inequality
+$E_k(\sigma) \ge n$ states that the prefix sum
+$S_k(\tau) = \sum_{j=1}^k \tau(j)$ is at least its symmetric-group average
+$kn$ for all $1 \le k \le 2n - 1$; complementing $\tau(j) \mapsto 2n - \tau(j)$
+identifies $|\Phi_n|$ with term $2n - 1$ of R. H. Hardin's sequence
+OEIS A147681 \cite{Har09} (indexed from offset $0$ as
+$1, 1, 1, 3, 7, 35, 139, 1001, 5701, 53109, \ldots$). Tracking monomial degrees
+under repeated application of $D^n$ shows that only permutations
+$\sigma \in \Phi_n$ survive and that
+\begin{equation}\label{eq:late-formula}
+  a(n)\,G(2n) = L(n),
+  \qquad
+  L(n) = \sum_{\sigma \in \Phi_n} \sgn(\sigma)
+    \prod_{k=1}^{2n-1} E_k(\sigma)^{\underline{n}},
+\end{equation}
+where $E^{\underline{n}} = \prod_{j=0}^{n-1} (E - j) = E!/(E - n)!$ denotes the
+falling factorial.
+
+When $n = p$ is prime, every falling factorial $E_k(\sigma)^{\underline{p}}$ of
+$p$ consecutive integers is divisible by $p$, so each summand of $L(p)$ is
+divisible by $p^{2p-1}$, while $v_p(G(2p)) = p$ because among
+$0!, 1!, \ldots, (2p-1)!$ precisely the $p$ factorials
+$p!, (p+1)!, \ldots, (2p-1)!$ are divisible by $p$, each to the first power.
+Hence $p^{p-1} \mid a(p)$, or $v_p(a(p)) \ge p - 1$, as proved by Kian C. Shah
+and Arthemy V. Kiselev \cite{SK26a}. Motivated by computations for small
+primes, Kian Shah \cite{Sha26} (third comment on OEIS A392714) and Kian C. Shah
+and Arthemy V. Kiselev (\cite[Conjecture~1]{SK26a} and
+\cite[Conjecture~4.1]{SK26b}) posed the following conjecture.
+
+\begin{conjecture}[{Kian Shah \cite{Sha26}; Kian C. Shah and Arthemy V. Kiselev \cite{SK26a,SK26b}}]\label{conj:main}
+For every prime $p$, the $p$-adic valuation of $a(p)$ satisfies
+$v_p(a(p)) = p - 1$.
+\end{conjecture}
+
+The difficulty in proving $v_p(a(p)) = p - 1$ lies in ruling out cancellation
+modulo $p$ in the normalized sum $L(p)/p^{2p-1}$. Although every individual
+product $\prod_{k=1}^{2p-1} (E_k(\sigma)^{\underline{p}}/p)$ is nonzero modulo
+$p$ (because $E_k(\sigma) \le p(p+1)/2 < p^2$), the alternating sum over
+$\Phi_p$ undergoes extensive sign cancellation and weights each permutation by
+the non-constant product $\prod_{k=1}^{2p-1} \lfloor E_k(\sigma)/p \rfloor$
+modulo $p$. In particular, the fourth comment on OEIS A392714 on the unweighted
+parity difference $|\Phi_n^+| - |\Phi_n^-| = (-1)^{n-1}$, proved by Kian C.
+Shah and Arthemy V. Kiselev \cite{SK26c}, corresponds to setting every excess
+quotient equal to $1$, whereas for $p \ge 3$ the quotients
+$\lfloor E_k(\sigma)/p \rfloor$ range from $1$ to $(p + 1)/2$ across a growing
+family of nonempty quotient profiles ($4$ at $p = 3$, $80$ at $p = 5$, and
+rapidly more for larger primes).
+
+\subsection{Main results}\label{subsec:results}
+
+Our first main result establishes Conjecture~\ref{conj:main} unconditionally
+for every prime $p$ and simultaneously pins down the exact nonzero residue
+class of $a(p)/p^{p-1}$ modulo $p$ (see Table~\ref{tab:thms} for the
+corresponding Lean~4 declarations).
+
+\begin{theorem}[Exact $p$-adic valuation and leading residue of $a(p)$]\label{thm:padic}
+Let $p$ be any prime, and let $G(p) = \prod_{r=0}^{p-1} r!$. Then:
+\begin{enumerate}
+\item[\textup{(i)}] $p^{p-1}$ divides $a(p)$, $p^p$ does not divide $a(p)$, and
+the integer quotient $a(p)/p^{p-1}$ satisfies
+\begin{equation}\label{eq:leading}
+  \frac{a(p)}{p^{p-1}}\,G(p)^2 \equiv 1 \pmod{p},
+\end{equation}
+so $a(p)/p^{p-1}$ is the unique multiplicative inverse of $G(p)^2$ modulo $p$;
+\item[\textup{(ii)}] the $p$-adic valuation of $a(p)$ is given by
+\begin{equation}\label{eq:vp}
+  v_p(a(p)) = p - 1.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Because every factorial $r!$ for $0 \le r \le p - 1$ is coprime to $p$, one has
+$p \nmid G(p)^2$, so \eqref{eq:leading} implies $p \nmid (a(p)/p^{p-1})$ and
+hence \eqref{eq:vp}, while determining the exact leading base-$p$ digit of
+$a(p)$ for all primes $p$. For instance, at $p = 5$ we have
+$G(5) = 288 \equiv 3 \pmod{5}$ and $G(5)^2 \equiv 4 \pmod{5}$, predicting
+$a(5)/5^4 \equiv 4 \pmod{5}$ and matching $a(5)/5^4 = 3064166364 \equiv 4
+\pmod{5}$; at $p = 13$ we have $G(13)^2 \equiv 12 \pmod{13}$, matching the
+$198$-digit integer $a(13)$ in OEIS A392714 with
+$a(13)/13^{12} \equiv 12 \pmod{13}$ (see Table~\ref{tab:primes} in
+Section~\ref{sec:padic}).
+
+The algebraic engine driving Theorem~\ref{thm:padic} is a new multivariate
+factorization over the full symmetric group $S_{2n-1}$, valid for every integer
+$n \ge 1$ whether prime or composite. For a permutation $\tau$ of
+$\{1,\ldots,2n-1\}$ (represented in Lean as $\tau \in S_{2n-1}$ on
+$\mathrm{Fin}(2n-1)$ with shifted values $\tau(j) + 1 \in \{1,\ldots,2n-1\}$)
+and $1 \le k \le 2n - 1$, put $S_k(\tau) = \sum_{j=1}^k \tau(j)$, so that
+$S_{2n-1}(\tau) = n(2n - 1)$ is independent of $\tau$, and define the
+\emph{prefix-sum quotient polynomial} in $2n - 2$ variables
+$X_1,\ldots,X_{2n-2}$ over $\mathbb{Z}$ by
+\begin{equation}\label{eq:qn-def}
+  Q_n(X_1,\ldots,X_{2n-2})
+  = \sum_{\tau \in S_{2n-1}} \sgn(\tau)
+    \prod_{k=1}^{2n-2} X_k^{\lfloor S_k(\tau)/n \rfloor}
+  \in \mathbb{Z}[X_1,\ldots,X_{2n-2}].
+\end{equation}
+
+\begin{theorem}[Master quotient-polynomial factorization over $S_{2n-1}$]\label{thm:master}
+For every integer $n \ge 1$, the polynomial $Q_n$ factors completely into
+univariate binomials:
+\begin{equation}\label{eq:master}
+  \sum_{\tau \in S_{2n-1}} \sgn(\tau)
+    \prod_{k=1}^{2n-2} X_k^{\lfloor S_k(\tau)/n \rfloor}
+  = \prod_{k=1}^{2n-2} \bigl(X_k^k - X_k^{k-1}\bigr).
+\end{equation}
+Equivalently, for every tuple $c = (c_1,\ldots,c_{2n-2}) \in \mathbb{N}^{2n-2}$,
+\begin{equation}\label{eq:perm-fiber}
+  \sum_{\substack{\tau \in S_{2n-1} \\
+    \forall k,\,\lfloor S_k(\tau)/n \rfloor = c_k}} \sgn(\tau)
+  = \begin{cases}
+      (-1)^{\sum_{k=1}^{2n-2} (k - c_k)},
+        & \text{if } c_k \in \{k - 1, k\}
+          \text{ for all } 1 \le k \le 2n - 2, \\
+      0, & \text{otherwise.}
+    \end{cases}
+\end{equation}
+\end{theorem}
+
+Despite the strong dependence among the strictly increasing prefix sums
+$S_1(\tau) < S_2(\tau) < \ldots < S_{2n-2}(\tau)$, the alternating sum
+\eqref{eq:master} decouples all $2n - 2$ floor quotients and restricts its
+monomial support to the discrete hypercube $\prod_{k=1}^{2n-2} \{k - 1, k\}$ of
+cardinality $2^{2n-2}$. On the late-growing cone $\Phi_n$, where
+$S_k(\tau) \ge kn$ and therefore
+$c_k = \lfloor S_k(\tau)/n \rfloor = (k - 1) + \lfloor E_k(\sigma)/n \rfloor
+\ge k$ for every $1 \le k \le 2n - 2$ (with $E_{2n-1}(\sigma) = n$ automatic),
+the intersection of $\prod_{k=1}^{2n-2} \{k - 1, k\}$ with the cone
+$\{c_k \ge k\}$ collapses to the single vertex $c = (1, 2, \ldots, 2n - 2)$,
+corresponding to the unit excess-quotient profile
+$\lfloor E_k(\sigma)/n \rfloor = 1$ for all $1 \le k \le 2n - 1$.
+
+\begin{theorem}[Quotient-fiber localization and floor-product identity on $\Phi_n$]\label{thm:fiber}
+Let $n \ge 1$ be any integer.
+\begin{enumerate}
+\item[\textup{(i)}] For every excess-quotient profile
+$q = (q_1,\ldots,q_{2n-1}) \in \mathbb{N}^{2n-1}$,
+\begin{equation}\label{eq:phi-fiber}
+  \sum_{\substack{\sigma \in \Phi_n \\
+    \forall k,\,\lfloor E_k(\sigma)/n \rfloor = q_k}} \sgn(\sigma)
+  = \begin{cases}
+      (-1)^{n-1}, & \text{if } q_k = 1 \text{ for all } 1 \le k \le 2n - 1, \\
+      0, & \text{otherwise.}
+    \end{cases}
+\end{equation}
+\item[\textup{(ii)}] For every commutative ring $R$ and every family of weight
+functions $g_k : \mathbb{N} \to R$ ($1 \le k \le 2n - 1$),
+\begin{equation}\label{eq:phi-prod}
+  \sum_{\sigma \in \Phi_n} \sgn(\sigma)
+    \prod_{k=1}^{2n-1} g_k\bigl(\lfloor E_k(\sigma)/n \rfloor\bigr)
+  = (-1)^{n-1} \prod_{k=1}^{2n-1} g_k(1).
+\end{equation}
+\item[\textup{(iii)}] Setting $g_k(q) = q$ in $\mathbb{Z}$ yields the universal
+signed floor-product identity
+\begin{equation}\label{eq:floor-prod}
+  \sum_{\sigma \in \Phi_n} \sgn(\sigma)
+    \prod_{k=1}^{2n-1} \left\lfloor \frac{E_k(\sigma)}{n} \right\rfloor
+  = (-1)^{n-1}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Choosing $g_k(q) = 1$ in \eqref{eq:phi-prod} also recovers the signed parity
+identity
+\begin{equation}\label{eq:parity}
+  |\Phi_n^+| - |\Phi_n^-|
+  = \sum_{\sigma \in \Phi_n} \sgn(\sigma)
+  = (-1)^{n-1},
+\end{equation}
+where $\Phi_n^+ = \{\sigma \in \Phi_n : \sgn(\sigma) = +1\}$ and
+$\Phi_n^- = \{\sigma \in \Phi_n : \sgn(\sigma) = -1\}$, proved earlier by
+Kian C. Shah and Arthemy V. Kiselev \cite{SK26c} in the equivalent form
+$|\Phi_n^-| - |\Phi_n^+| = (-1)^n$. While we include \eqref{eq:parity} as a
+direct formal corollary of \eqref{eq:phi-prod} in our Lean~4 library,
+\eqref{eq:parity} itself is due to Kian C. Shah and Arthemy V. Kiselev
+\cite{SK26c}; the new phenomenon that yields Theorem~\ref{thm:padic} is the
+multivariate factorization \eqref{eq:master} and the fiberwise annihilation
+\eqref{eq:phi-fiber} of every profile with $\max_k q_k \ge 2$, forcing the
+weighted sum \eqref{eq:floor-prod} to equal $(-1)^{n-1}$ notwithstanding all
+higher-quotient terms.
+
+Finally, to establish the complete OEIS A392714 characterization directly from
+the smooth differential-operator definition \eqref{eq:collapse} without any
+external assumptions (including existence, uniqueness, and strict positivity
+$a(n) \ge 1$ for every $n \ge 1$), we prove a self-contained analytical and
+combinatorial bridge linking \eqref{eq:collapse}, \eqref{eq:late-formula}, the
+exponential-weight Vandermonde identity of Askar Dzhumadil'daev \cite{Dzh14},
+and the type-$A$ positive-root product studied by Alexander Postnikov and
+Richard P. Stanley \cite{PS09}, Alexander Postnikov \cite{Pos09}, and Jang Soo
+Kim and Suho Oh \cite{KO17}.
+
+\begin{theorem}[Smooth operator identity, positive-root factorization, and positivity]\label{thm:found}
+Let $n \ge 1$ be any integer.
+\begin{enumerate}
+\item[\textup{(i)}] There exists a unique positive integer $a(n)$ obeying the
+smooth alternating operator identity \eqref{eq:collapse} for all
+$w_0,\ldots,w_{2n-1}, f \in C^\infty(\mathbb{R})$ and $x \in \mathbb{R}$, and
+it satisfies the late-growing formula \eqref{eq:late-formula}.
+\item[\textup{(ii)}] For every vector
+$v = (v_0,\ldots,v_{2n-1}) \in \mathbb{R}^{2n}$,
+\begin{equation}\label{eq:exp-vand}
+  \sum_{\sigma \in S_{2n}} \sgn(\sigma)
+    \prod_{k=1}^{2n-1}
+      \Biggl(\sum_{r=k}^{2n-1} v_{\sigma(r)}\Biggr)^n
+  = a(n) \prod_{0 \le i < j < 2n} (v_j - v_i).
+\end{equation}
+\item[\textup{(iii)}] Let $D(n)$ be the number of choices
+$c(i, j) \in \{i, i + 1, \ldots, j - 1\}$ for all pairs $0 \le i < j < 2n$ such
+that each index $k \in \{0, 1, \ldots, 2n - 2\}$ is chosen exactly $n$ times,
+equivalently the uniform degree-$n$ monomial coefficient
+\begin{equation}\label{eq:dn-coeff}
+  D(n) = [u_0^n u_1^n \ldots u_{2n-2}^n]
+    \prod_{0 \le i \le j < 2n - 1} (u_i + u_{i+1} + \ldots + u_j).
+\end{equation}
+Then $D(n) \ge 1$,
+\begin{equation}\label{eq:dn-fact}
+  a(n)\,G(2n) = (n!)^{2n-1} D(n),
+\end{equation}
+and consequently $a(n) \ge 1$ and, for every prime $q$,
+\begin{equation}\label{eq:vq-lower}
+  (2n - 1)\,v_q(n!) \le v_q(a(n)) + v_q(G(2n)).
+\end{equation}
+\item[\textup{(iv)}] For every prime $p$, the reduced positive integer $D(p)$
+satisfies
+\begin{equation}\label{eq:dp-mod}
+  D(p) \equiv 1 \pmod{p}.
+\end{equation}
+\item[\textup{(v)}] The initial values are $a(1) = 1$, $a(2) = 2$, $a(3) = 90$
+and $D(1) = 1$, $D(2) = 3$, $D(3) = 400$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}\label{rem:dn}
+Relations \eqref{eq:dn-fact}--\eqref{eq:dp-mod} clarify the arithmetic meaning
+of Conjecture~\ref{conj:main}: for any prime $p$, one has $v_p(p!) = 1$ and
+$v_p(G(2p)) = p$, so \eqref{eq:dn-fact} gives
+$v_p(a(p)) = (p - 1) + v_p(D(p))$ for a manifestly positive combinatorial
+integer $D(p) \ge 1$ counting balanced interval selections. Conjecture~\ref{conj:main}
+is thus equivalent to $p \nmid D(p)$, which \eqref{eq:dp-mod} sharpens to
+$D(p) \equiv 1 \pmod{p}$. For composite $n$, the general lower bound
+$v_q(a(n)) \ge (2n - 1)\,v_q(n!) - v_q(G(2n))$ from \eqref{eq:vq-lower} is
+also frequently tight: at $(n, q) = (4, 2)$ it gives
+$v_2(a(4)) \ge 7 \cdot 3 - 16 = 5$ (equality, since
+$a(4) = 2^5 \cdot 3^3 \cdot 7 \cdot 97$ and $D(4) = 16041375$ is odd), and at
+$(n, q) = (6, 5)$ it gives $v_5(a(6)) \ge 11 \cdot 1 - 9 = 2$ (also equality).
+\end{remark}
+
+\subsection{Proof architecture and organization}\label{subsec:outline}
+
+The structure of the paper follows the dependency graph of
+\leandecl{OeisA392714.lean}. Section~\ref{sec:smooth} proves the universal
+smooth differential-operator collapse \eqref{eq:collapse} with an integer
+constant $\widetilde{a}(n) \in \mathbb{Z}$ by iterated Leibniz expansion and
+derivative-order pinching, and evaluates \eqref{eq:collapse} on the monomial
+basis to obtain $\widetilde{a}(n)\,G(2n) = L(n)$. Section~\ref{sec:pos} tests
+\eqref{eq:collapse} on exponential weights $w_j(x) = e^{v_j x}$ to derive
+\eqref{eq:exp-vand} for $\widetilde{a}(n)$, expands the determinant of an
+explicit $2n \times 2n$ truncated-exponential polynomial matrix in two ways to
+link $v_j = j$ with $D(n)$, exhibits a balanced interval selection proving
+$D(n) \ge 1$, deduces $\widetilde{a}(n) = a(n) \ge 1$, and establishes
+Theorem~\ref{thm:found}(i)--(iii) and (v).
+
+Section~\ref{sec:master} proves Theorem~\ref{thm:master}. For $n \ge 2$ and
+$x_k = s_k^n$ on the infinite grid
+$\{(r + 2)^n : r \in \mathbb{N}\}^{2n-2} \subset \mathbb{C}^{2n-2}$, discrete
+Fourier filtering over the $n$-th roots of unity
+$\mu_n \subset \mathbb{C}^\times$ expresses each floor-quotient monomial as a
+root average whose denominators $1 - (z_k s_k)^{-1}$ cancel term-by-term
+against the $2n - 2$ adjacent differences of a $(2n - 1) \times (2n - 1)$
+Vandermonde determinant. Expanding the remaining non-adjacent product bounds
+the degree in every root variable $\xi_j$ within $[2, 2n - 1]$, so root
+orthogonality selects exclusively the degree-$n$ terms and forces
+$Q_n(x) = C_n \prod_{k=1}^{2n-2} (x_k^k - x_k^{k-1})$ for a scalar
+$C_n \in \mathbb{C}$. At $s_k = 1$, the surviving tuples
+$\xi \in \mu_n^{2n-2}$ split into $n$ consecutive block-tiling families indexed
+by the unique singleton location $r \in \{0,\ldots,n-1\}$; each family yields
+the same rational sum over orderings of $\mu_n \setminus \{1\}$, which
+telescopes by partial-fraction induction to $1/n$, giving
+$C_n = n \cdot (1/n) = 1$.
+
+Section~\ref{sec:fiber} extracts coefficients from Theorem~\ref{thm:master} and
+transports them across the reverse-prefix bijection to prove
+Theorem~\ref{thm:fiber}. Section~\ref{sec:padic} combines
+Theorem~\ref{thm:fiber}(iii) with sharp excess upper bounds and Wilson
+congruences for $E_k(\sigma)^{\underline{p}}/p$ and $G(2p)/p^p$ to prove
+Theorems~\ref{thm:padic} and~\ref{thm:found}(iv), and presents numerical
+data in Tables~\ref{tab:values}--\ref{tab:primes}. Section~\ref{sec:lean}
+documents the Lean~4 formalization in Tables~\ref{tab:defs}
+and~\ref{tab:thms}.
+
+\section{Smooth operator collapse and the late-growing formula}\label{sec:smooth}
+
+\subsection{Iterated Leibniz expansion and derivative-order budget}\label{subsec:leibniz}
+
+Let $g_0,\ldots,g_{m-1}, f \in C^\infty(\mathbb{R})$ be smooth real-valued
+functions, and write
+\[
+  \mathcal{C}_{n,m}(g_0,\ldots,g_{m-1})(f)
+  = \bigl(g_0 D^n \circ g_1 D^n \circ \ldots \circ g_{m-1} D^n\bigr)(f),
+\]
+with $\mathcal{C}_{n,0}()(f) = f$. By repeated application of the Leibniz rule
+$D(u v) = (D u)v + u(D v)$ and induction on $r \ge 1$, there exist a finite
+index set $B_{n,r}$, integer coefficients $c_b \in \mathbb{Z}$, and exponent
+tuples $e_b : \{0,\ldots,r-1\} \to \mathbb{N}$ with
+$\sum_{j=0}^{r-1} e_b(j) = n$ such that
+\[
+  D^n\Biggl(\prod_{j=0}^{r-1} h_j\Biggr)(x)
+  = \sum_{b \in B_{n,r}} c_b \prod_{j=0}^{r-1} (D^{e_b(j)} h_j)(x)
+\]
+for all $h_0,\ldots,h_{r-1} \in C^\infty(\mathbb{R})$ and $x \in \mathbb{R}$.
+Applying this identity inductively on $m$ (with $g_0$ undifferentiated when
+multiplied on the outside and inner derivatives composing via
+$D^k(D^\ell u) = D^{k+\ell} u$) produces a universal finite index set
+$A_{n,m}$, integer coefficients $\gamma_\alpha \in \mathbb{Z}$, weight
+derivative profiles $d_\alpha : \{0,\ldots,m-1\} \to \mathbb{N}$, and
+test-function derivative orders $q_\alpha \in \mathbb{N}$ such that:
+\begin{enumerate}
+\item[\textup{(1)}] $\sum_{i=0}^{m-1} d_\alpha(i) + q_\alpha = mn$ for every
+$\alpha \in A_{n,m}$;
+\item[\textup{(2)}] if $m \ge 1$, then $q_\alpha \ge n$ for every
+$\alpha \in A_{n,m}$, because the innermost operator is $g_{m-1} D^n$;
+\item[\textup{(3)}] for all $g_0,\ldots,g_{m-1}, f \in C^\infty(\mathbb{R})$
+and all $x \in \mathbb{R}$,
+\begin{equation}\label{eq:comp-expand}
+  \mathcal{C}_{n,m}(g_0,\ldots,g_{m-1})(f)(x)
+  = \sum_{\alpha \in A_{n,m}} \gamma_\alpha
+    \Biggl(\prod_{i=0}^{m-1} (D^{d_\alpha(i)} g_i)(x)\Biggr)
+    (D^{q_\alpha} f)(x).
+\end{equation}
+\end{enumerate}
+
+Set $m = 2n$ ($n \ge 1$), substitute $g_i = w_{\sigma(i)}$ into
+\eqref{eq:comp-expand}, multiply by $\sgn(\sigma)$, and sum over
+$\sigma \in S_{2n}$. Exchanging the two finite sums gives
+\begin{equation}\label{eq:alt-expand}
+  \mathcal{A}_n(w_0,\ldots,w_{2n-1})(f)(x)
+  = \sum_{\alpha \in A_{n,2n}} \gamma_\alpha\,
+    \det_{0 \le i,j < 2n}\bigl((D^{d_\alpha(i)} w_j)(x)\bigr)\,
+    (D^{q_\alpha} f)(x).
+\end{equation}
+
+\begin{lemma}[Derivative-order pinching]\label{lem:pinch-deriv}
+For every $\alpha \in A_{n,2n}$:
+\begin{enumerate}
+\item[\textup{(a)}] if $d_\alpha : \{0,\ldots,2n-1\} \to \mathbb{N}$ is not
+injective, then $\det_{0 \le i,j < 2n}((D^{d_\alpha(i)} w_j)(x)) = 0$;
+\item[\textup{(b)}] if $d_\alpha$ is injective, then $q_\alpha = n$ and
+$d_\alpha$ is a bijection of $\{0,\ldots,2n-1\}$ onto itself, so
+\[
+  \det_{0 \le i,j < 2n}\bigl((D^{d_\alpha(i)} w_j)(x)\bigr)
+  = \sgn(\pi_\alpha)\,\Wr_n(w_0,\ldots,w_{2n-1})(x),
+\]
+where $\pi_\alpha \in S_{2n}$ is the permutation induced by $d_\alpha$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~\textup{(a)} holds because two distinct rows of the matrix coincide. For
+part~\textup{(b)}, set $S = \{d_\alpha(i) : 0 \le i < 2n\}$ and
+$R = \{0, 1, \ldots, 2n - 1\}$. Both sets have cardinality $2n$, so
+$|R \setminus S| = |S \setminus R|$. Every element of $S \setminus R$ is at
+least $2n$ while every element of $R \setminus S$ is strictly less than $2n$,
+whence
+\[
+  \sum_{i=0}^{2n-1} d_\alpha(i)
+  = \sum_{u \in S} u
+  \ge \sum_{u \in R} u
+  = \frac{2n(2n - 1)}{2}
+  = n(2n - 1),
+\]
+with equality if and only if $S \setminus R = \emptyset$ (otherwise
+$|R \setminus S| \ge 1$ and
+$\sum_{u \in R \setminus S} u < 2n\,|R \setminus S|
+\le \sum_{u \in S \setminus R} u$). Conversely, properties~\textup{(1)}
+and~\textup{(2)} give
+\[
+  \sum_{i=0}^{2n-1} d_\alpha(i) = 2n^2 - q_\alpha \le 2n^2 - n = n(2n - 1).
+\]
+Hence equality holds throughout: $q_\alpha = n$ and $d_\alpha(i) < 2n$ for all
+$i$, so $d_\alpha$ induces a permutation $\pi_\alpha \in S_{2n}$ and row
+permutation extracts $\sgn(\pi_\alpha)$.
+\end{proof}
+
+Inserting Lemma~\ref{lem:pinch-deriv} into \eqref{eq:alt-expand} establishes
+\eqref{eq:collapse} on all of $C^\infty(\mathbb{R})$ with the integer constant
+\begin{equation}\label{eq:atilde}
+  \widetilde{a}(n)
+  = \sum_{\substack{\alpha \in A_{n,2n} \\ d_\alpha \text{ injective}}}
+    \gamma_\alpha\,\sgn(\pi_\alpha) \in \mathbb{Z}.
+\end{equation}
+
+\subsection{Evaluation on the monomial basis}\label{subsec:monomial}
+
+Specialize \eqref{eq:collapse} to $w_j(x) = x^j$ ($0 \le j < 2n$) and
+$f(x) = x^n$ at $x = 0$. Since $(D^i w_j)(0) = i!\,\delta_{i,j}$, the
+Wronskian matrix at $x = 0$ is diagonal with determinant
+$G(2n) = \prod_{k=0}^{2n-1} k!$, and $(D^n f)(0) = n!$, so the right-hand side
+equals $\widetilde{a}(n)\,G(2n)\,n!$.
+
+On the left-hand side, fix $\sigma \in S_{2n}$ and examine the $k$-fold inner
+suffix $\bigl(w_{\sigma(2n-k)} D^n \circ \ldots \circ w_{\sigma(2n-1)} D^n\bigr)
+(x^n)$ for $0 \le k \le 2n$. Recall $R_k(\sigma)$ and
+$E_k(\sigma) = R_k(\sigma) - (k - 1)n$ from \eqref{eq:rev-excess}, with
+$R_0(\sigma) = 0$ and $R_{k+1}(\sigma) = R_k(\sigma) + \sigma(2n - 1 - k)$.
+Since $D^n(x^d) = d^{\underline{n}}\,x^{d-n}$ (vanishing identically when
+$d < n$), induction on $k$ yields for every $1 \le k \le 2n$:
+\begin{itemize}
+\item if $E_r(\sigma) \ge n$ for all $1 \le r \le k - 1$, then the $k$-fold
+suffix equals
+\[
+  n! \Biggl(\prod_{r=1}^{k-1} E_r(\sigma)^{\underline{n}}\Biggr)
+  x^{E_k(\sigma)},
+\]
+since at $k = 1$ multiplying $D^n(x^n) = n!$ by $x^{\sigma(2n-1)}$ produces
+exponent $\sigma(2n - 1) = E_1(\sigma)$, and passing from $k - 1$ to $k$ sends
+$x^{E_{k-1}(\sigma)}$ to $E_{k-1}(\sigma)^{\underline{n}}\,x^{E_k(\sigma)}$
+because $(E_{k-1}(\sigma) - n) + \sigma(2n - k) = R_k(\sigma) - (k - 1)n =
+E_k(\sigma)$;
+\item if $E_r(\sigma) < n$ for some $1 \le r \le k - 1$, then the $k$-fold
+suffix vanishes identically.
+\end{itemize}
+At $k = 2n$, we have $R_{2n}(\sigma) = \sum_{i=0}^{2n-1} i = n(2n - 1)$ and
+hence $E_{2n}(\sigma) = n(2n - 1) - (2n - 1)n = 0$, so
+$x^{E_{2n}(\sigma)}|_{x=0} = 1$. Furthermore, if $E_r(\sigma) \ge n$ for all
+$1 \le r \le 2n - 1$, then $E_{2n-1}(\sigma) \ge n$ forces
+$R_{2n-1}(\sigma) \ge n(2n - 1)$; as
+$R_{2n-1}(\sigma) + \sigma(0) = R_{2n}(\sigma) = n(2n - 1)$ and
+$\sigma(0) \ge 0$, we obtain $\sigma(0) = 0$ and $E_{2n-1}(\sigma) = n$. Thus
+$E_r(\sigma) \ge n$ holds for all $1 \le r \le 2n - 1$ if and only if
+$\sigma \in \Phi_n$. Summing over $\sigma \in S_{2n}$ and dividing by
+$n! \ne 0$ gives
+\begin{equation}\label{eq:atilde-late}
+  \widetilde{a}(n)\,G(2n)
+  = \sum_{\sigma \in \Phi_n} \sgn(\sigma)
+    \prod_{k=1}^{2n-1} E_k(\sigma)^{\underline{n}}
+  = L(n).
+\end{equation}
+
+\section{Positive-root factorization, balanced intervals, and positivity}\label{sec:pos}
+
+\subsection{Exponential weights and truncated-exponential determinant}\label{subsec:cb}
+
+To prove unconditionally that $\widetilde{a}(n) \ge 1$ for all $n \ge 1$ and
+establish \eqref{eq:dn-fact}, let $v = (v_0,\ldots,v_{2n-1}) \in \mathbb{R}^{2n}$
+and apply \eqref{eq:collapse} to the smooth exponential weights
+$w_j(x) = e^{v_j x}$ ($0 \le j < 2n$) and test function $f(x) = e^{\mu x}$
+($\mu \in \mathbb{R}$) at $x = 0$. Using $D^n(e^{\alpha x}) = \alpha^n
+e^{\alpha x}$ and $e^{\beta x} e^{\alpha x} = e^{(\beta + \alpha)x}$, right-to-left
+induction gives
+\[
+  \mathcal{C}_{n,2n}\bigl(e^{v_{\sigma(0)} x},\ldots,
+    e^{v_{\sigma(2n-1)} x}\bigr)(e^{\mu x})(0)
+  = \mu^n \prod_{k=1}^{2n-1}
+    \Biggl(\mu + \sum_{r=k}^{2n-1} v_{\sigma(r)}\Biggr)^n.
+\]
+On the right-hand side of \eqref{eq:collapse}, $(D^i w_j)(0) = v_j^i$, so
+$\Wr_n(w_0,\ldots,w_{2n-1})(0) = \det(v_j^i) = \prod_{0 \le i < j < 2n}
+(v_j - v_i)$ and $(D^n f)(0) = \mu^n$. Canceling $\mu^n$ for all $\mu \ne 0$
+and letting $\mu \to 0$ by continuity yields the exponential Vandermonde
+identity \cite{Dzh14}
+\begin{equation}\label{eq:atilde-exp}
+  \sum_{\sigma \in S_{2n}} \sgn(\sigma)
+    \prod_{k=1}^{2n-1}
+      \Biggl(\sum_{r=k}^{2n-1} v_{\sigma(r)}\Biggr)^n
+  = \widetilde{a}(n) \prod_{0 \le i < j < 2n} (v_j - v_i).
+\end{equation}
+
+Put $m = 2n - 1$ and $N = nm = n(2n - 1)$, and work in the polynomial ring
+$\mathbb{Q}[X_0,\ldots,X_{m-1}]$. For each row index
+$r \in \{0, 1, \ldots, 2n - 1\}$, set
+\[
+  U_r = \sum_{\substack{0 \le k < m \\ k < r}} X_k
+  = X_0 + X_1 + \ldots + X_{r-1}
+\]
+(with $U_0 = 0$), and define the $2n \times 2n$ truncated-exponential matrix
+$M = (M_{r,j})_{0 \le r,j < 2n}$ over $\mathbb{Q}[X_0,\ldots,X_{m-1}]$ by
+\begin{equation}\label{eq:trunc-mat}
+  M_{r,j} = \sum_{d=0}^N \frac{j^d}{d!}\,U_r^d.
+\end{equation}
+Let $\mu_{\unif} = (n, n, \ldots, n) \in \mathbb{N}^m$ denote the uniform
+degree-$n$ multi-index of total degree $N$. Because the truncation threshold
+$N$ matches the full total degree of $\mu_{\unif}$, no formal power series are
+required and $[X^{\mu_{\unif}}]\det M$ can be evaluated in two independent
+ways.
+
+\begin{proposition}[Two-way determinant evaluation]\label{prop:twoway}
+For every integer $n \ge 1$,
+\begin{equation}\label{eq:twoway}
+  \frac{\widetilde{a}(n)\,G(2n)}{(n!)^{2n-1}}
+  = [X_0^n \ldots X_{2n-2}^n]\det M
+  = D(n),
+\end{equation}
+where $D(n)$ is defined by \eqref{eq:dn-coeff}.
+\end{proposition}
+
+\begin{proof}
+First, by the multinomial theorem, for any $c \in \mathbb{Q}$, any subset
+$S \subseteq \{0,\ldots,m-1\}$, and any integer $d \ge 0$,
+\[
+  \frac{c^d}{d!}\Biggl(\sum_{k \in S} X_k\Biggr)^d
+  = \sum_{\substack{\alpha \in \mathbb{N}^m,\,\supp(\alpha) \subseteq S \\
+      \sum_k \alpha_k = d}}
+    \Biggl(\prod_{k=0}^{m-1} \frac{c^{\alpha_k}}{\alpha_k!}\Biggr) X^\alpha.
+\]
+For any $(c_0,\ldots,c_{2n-1}) \in \mathbb{Q}^{2n}$, expanding
+$\prod_{r=0}^{2n-1} \sum_{d=0}^N (c_r^d/d!)\,U_r^d$ and extracting the
+$[X^{\mu_{\unif}}]$ coefficient selects precisely those $2n \times m$
+nonnegative integer matrices $A = (A_{r,k})$ with $A_{r,k} = 0$ for $k \ge r$
+and column sums $\sum_{r=0}^{2n-1} A_{r,k} = n$ for every $0 \le k < m$; each
+row sum automatically obeys
+$\sum_{k=0}^{m-1} A_{r,k} \le \sum_{r',k} A_{r',k} = nm = N$, so truncation at
+$N$ omits no term. Transposing $A$ decouples the $m$ columns, and applying the
+multinomial theorem column by column gives
+\[
+  [X_0^n \ldots X_{m-1}^n]
+    \prod_{r=0}^{2n-1} \sum_{d=0}^N \frac{c_r^d}{d!}\,U_r^d
+  = \frac{1}{(n!)^m} \prod_{k=0}^{m-1}
+    \Biggl(\sum_{r=k+1}^{2n-1} c_r\Biggr)^n.
+\]
+Expanding $\det M = \sum_{\sigma \in S_{2n}} \sgn(\sigma)
+\prod_{r=0}^{2n-1} M_{r,\sigma(r)}$ and specializing to $c_r = \sigma(r)$
+therefore yields
+\[
+  [X_0^n \ldots X_{m-1}^n]\det M
+  = \frac{1}{(n!)^m} \sum_{\sigma \in S_{2n}} \sgn(\sigma)
+    \prod_{k=1}^{2n-1} \Biggl(\sum_{r=k}^{2n-1} \sigma(r)\Biggr)^n
+  = \frac{\widetilde{a}(n)\,G(2n)}{(n!)^m},
+\]
+by \eqref{eq:atilde-exp} at $v_j = j$ together with
+$\prod_{0 \le i < j < 2n} (j - i) = \prod_{j=0}^{2n-1} j! = G(2n)$.
+
+Second, expanding $\det M$ by multilinearity over the row degree choices
+$d : \{0,\ldots,2n-1\} \to \{0,\ldots,N\}$ gives
+\[
+  \det M = \sum_{d : \{0,\ldots,2n-1\} \to \{0,\ldots,N\}}
+    \frac{\det_{0 \le r,j < 2n}(j^{d(r)})}{\prod_{r=0}^{2n-1} d(r)!}
+    \prod_{r=0}^{2n-1} U_r^{d(r)}.
+\]
+Each term $\prod_{r=0}^{2n-1} U_r^{d(r)}$ is homogeneous of total degree
+$\sum_{r=0}^{2n-1} d(r)$, so only tuples $d$ summing to $N = n(2n - 1)$
+contribute to $[X^{\mu_{\unif}}]\det M$, and $\det(j^{d(r)}) = 0$ unless $d$ is
+injective. By the minimal-sum argument of Lemma~\ref{lem:pinch-deriv}, an
+injective map $d$ satisfies $\sum_{r=0}^{2n-1} d(r) = n(2n - 1)$ if and only if
+$d$ is a permutation $\pi \in S_{2n}$ of $\{0,\ldots,2n-1\}$ (note that
+$2n - 1 \le n(2n - 1) = N$ for all $n \ge 1$). For $d = \pi \in S_{2n}$, we
+have $\prod_{r=0}^{2n-1} \pi(r)! = G(2n)$ and
+$\det(j^{\pi(r)}) = \sgn(\pi)\det(j^r) = \sgn(\pi)\,G(2n)$, so $G(2n)$ cancels
+and
+\begin{align*}
+  [X_0^n \ldots X_{m-1}^n]\det M
+  &= [X_0^n \ldots X_{m-1}^n]
+    \sum_{\pi \in S_{2n}} \sgn(\pi) \prod_{r=0}^{2n-1} U_r^{\pi(r)} \\
+  &= [X_0^n \ldots X_{m-1}^n]
+    \prod_{0 \le i < j < 2n} (U_j - U_i).
+\end{align*}
+Since $U_j - U_i = \sum_{k=i}^{j-1} X_k$ for $0 \le i < j < 2n$, reindexing
+$(i, j) \mapsto (i, j - 1)$ rewrites $\prod_{0 \le i < j < 2n} (U_j - U_i)$ as
+the positive-root product
+\begin{equation}\label{eq:pos-root}
+  P_m(X_0,\ldots,X_{m-1})
+  = \prod_{0 \le i \le \ell < m} (X_i + X_{i+1} + \ldots + X_\ell),
+\end{equation}
+whose $[X_0^n \ldots X_{m-1}^n]$ coefficient counts the choices
+$c(i, j) \in \{i,\ldots,j-1\}$ ($0 \le i < j < 2n$) selecting every
+$k \in \{0,\ldots,m-1\}$ exactly $n$ times, namely $D(n)$.
+\end{proof}
+
+The polynomial $P_m$ in \eqref{eq:pos-root} is the product of the positive
+roots of type $A_m$ in the simple-root basis, studied in connection with Bruhat
+chains, generalized permutohedra, and Young books by Alexander Postnikov and
+Richard P. Stanley \cite{PS09}, Alexander Postnikov \cite{Pos09}, and Jang Soo
+Kim and Suho Oh \cite{KO17}.
+
+\subsection{Balanced interval witness, strict positivity, and small values}\label{subsec:witness}
+
+\begin{lemma}[Strict positivity of $D(n)$]\label{lem:dn-pos}
+For every integer $n \ge 1$, one has $D(n) \ge 1$.
+\end{lemma}
+
+\begin{proof}
+For each pair $0 \le i < j < 2n$, define the endpoint selection
+\begin{equation}\label{eq:witness}
+  w(i, j) = \begin{cases}
+    i, & \text{if } j - i \le n, \\
+    j - 1, & \text{if } j - i > n.
+  \end{cases}
+\end{equation}
+In both cases $w(i, j) \in \{i,\ldots,j-1\} \subseteq \{0,\ldots,2n-2\}$. For a
+fixed index $k \in \{0,\ldots,2n-2\}$, the pairs $0 \le i < j < 2n$ with
+$w(i, j) = k$ partition into two disjoint subsets:
+\begin{itemize}
+\item short intervals $(k, j)$ with $k + 1 \le j \le \min(k + n, 2n - 1)$, of
+cardinality $\min(n, 2n - 1 - k)$;
+\item long intervals $(i, k + 1)$ with $0 \le i < k + 1 - n$, of cardinality
+$\max(0, k + 1 - n)$.
+\end{itemize}
+When $k \le n - 1$, these sizes are $n$ and $0$; when $n \le k \le 2n - 2$,
+they are $2n - 1 - k$ and $k + 1 - n$. In both cases the sum is $n$, so $w$ is
+a valid balanced interval choice and $D(n) \ge 1$.
+\end{proof}
+
+Combining Proposition~\ref{prop:twoway}, Lemma~\ref{lem:dn-pos}, and
+\eqref{eq:atilde-late} yields
+$\widetilde{a}(n)\,G(2n) = (n!)^{2n-1} D(n) > 0$. Since $G(2n) > 0$, the
+integer $\widetilde{a}(n)$ is strictly positive: writing
+$a(n) = \widetilde{a}(n) \ge 1$, we have $L(n) = a(n)\,G(2n) > 0$, and
+$a(n) = L(n)/G(2n)$ is the unique positive integer satisfying
+\eqref{eq:collapse} (uniqueness follows immediately by evaluating
+\eqref{eq:collapse} on $w_j(x) = x^j$ and $f(x) = x^n$ at $x = 0$, where
+$G(2n)\,n! \ne 0$). Taking $q$-adic valuations of
+$a(n)\,G(2n) = (n!)^{2n-1} D(n)$ for any prime $q$ gives
+$(2n - 1)\,v_q(n!) + v_q(D(n)) = v_q(a(n)) + v_q(G(2n))$, establishing
+\eqref{eq:vq-lower} and proving Theorem~\ref{thm:found}(i)--(iii).
+
+For the initial values in Theorem~\ref{thm:found}(v):
+\begin{itemize}
+\item At $n = 1$, $P_1(X_0) = X_0$, so $D(1) = [X_0^1]X_0 = 1$ and
+$a(1) = 1^1 \cdot 1 / G(2) = 1$.
+\item At $n = 2$, expanding
+$P_3(X_0, X_1, X_2) = X_0 X_1 X_2 (X_0 + X_1)(X_1 + X_2)(X_0 + X_1 + X_2)$
+gives $D(2) = [X_0^2 X_1^2 X_2^2]P_3 = 3$ and
+$a(2) = (2!)^3 \cdot 3 / G(4) = 24 / 12 = 2$.
+\item At $n = 3$, factor
+$P_5(X_0,\ldots,X_4) = (X_0 X_1 X_2 X_3 X_4)\,\widetilde{P}_5(X_0,\ldots,X_4)$,
+where $\widetilde{P}_5$ is homogeneous of degree $10$ (the product of the $10$
+non-singleton interval sums), so
+$D(3) = [X_0^2 X_1^2 X_2^2 X_3^2 X_4^2]\widetilde{P}_5$. On
+$T = \{-1, 0, 1\}$ with weights $K(-1) = K(1) = 1$ and $K(0) = -2$, one has
+$\sum_{t \in T} K(t)\,t^d = 2$ for even $d \ge 2$ and $0$ otherwise. Because
+$(2, 2, 2, 2, 2)$ is the unique tuple of even integers $d_k \ge 2$ summing to
+$10$, summing $\widetilde{P}_5(u)\prod_{k=0}^4 K(u_k)$ over $u \in T^5$
+isolates $2^5 D(3) = 32\,D(3)$. Evaluating the $243$-point sum (grouped by
+$u_1 \in \{-1, 0, 1\}$) yields
+$32\,D(3) = 8512 - 2 \cdot 2112 + 8512 = 12800$, hence $D(3) = 400$ and
+$a(3) = (3!)^5 \cdot 400 / G(6) = 7776 \cdot 400 / 34560 = 90$.
+\end{itemize}
+
+\section{Proof of the master quotient-polynomial factorization}\label{sec:master}
+
+We now prove Theorem~\ref{thm:master}. For $n = 1$, we have $2n - 2 = 0$ and
+$2n - 1 = 1$, and both sides of \eqref{eq:master} equal $1$. Assume henceforth
+that $n \ge 2$, and set $m = 2n - 2$ and $L = 2n - 1$. Let
+$\mu_n = \{z \in \mathbb{C} : z^n = 1\}$ be the group of complex $n$-th roots
+of unity, of order $n$ with generator $\zeta_n = e^{2\pi i/n}$, obeying the
+orthogonality relation
+\begin{equation}\label{eq:orth}
+  \sum_{z \in \mu_n} z^d = \begin{cases}
+    n, & \text{if } n \mid d, \\
+    0, & \text{if } n \nmid d,
+  \end{cases}
+  \qquad (d \in \mathbb{Z}).
+\end{equation}
+From $T^n - 1 = \prod_{z \in \mu_n} (T - z)$ we also record the three standard
+root-product identities
+\begin{equation}\label{eq:root-prods}
+  \prod_{z \in \mu_n \setminus \{1\}} (1 - z) = n,
+  \quad
+  \prod_{z \in \mu_n \setminus \{w\}} (w - z) = n w^{-1} \ (w \in \mu_n),
+  \quad
+  \Biggl(\prod_{z \in \mu_n} z\Biggr)^2 = 1,
+\end{equation}
+the second following by substituting $z = w \eta$ with $w^n = 1$, and the third
+from $\bigl(\prod_{a=0}^{n-1} \zeta_n^a\bigr)^2 = \zeta_n^{n(n-1)} = 1$.
+
+\subsection{Root-of-unity floor filtering and adjacent Vandermonde cancellation}\label{subsec:filter}
+
+\begin{lemma}[Discrete Fourier floor filter]\label{lem:filter}
+Let $n \ge 1$, let $s \in \mathbb{C}^\times$ satisfy $z s \ne 1$ for all
+$z \in \mu_n$, and let $M \in \mathbb{N}$. Then
+\begin{equation}\label{eq:filter}
+  \frac{1}{n} \sum_{z \in \mu_n} (z s)^M\,\frac{1 - s^{-n}}{1 - (z s)^{-1}}
+  = (s^n)^{\lfloor M/n \rfloor}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For every $z \in \mu_n$, we have $(z s)^{-1} \ne 1$ and
+$((z s)^{-1})^n = z^{-n} s^{-n} = s^{-n}$, so
+\[
+  \frac{1 - s^{-n}}{1 - (z s)^{-1}} = \sum_{a=0}^{n-1} (z s)^{-a}.
+\]
+Write $M = nq + \rho$ with $q = \lfloor M/n \rfloor$ and $0 \le \rho < n$, so
+$(z s)^M = (s^n)^q (z s)^\rho$ for $z \in \mu_n$. Exchanging the finite sums
+over $z$ and $a$ gives
+\[
+  \frac{1}{n} \sum_{z \in \mu_n} (z s)^M\,\frac{1 - s^{-n}}{1 - (z s)^{-1}}
+  = \frac{(s^n)^q}{n} \sum_{a=0}^{n-1} s^{\rho - a}
+    \sum_{z \in \mu_n} z^{\rho - a}.
+\]
+Since $-(n - 1) \le \rho - a \le n - 1$, one has $n \mid (\rho - a)$ if and
+only if $a = \rho$. By \eqref{eq:orth}, only $a = \rho$ survives, contributing
+$s^0 \cdot n = n$ and leaving $(s^n)^q$.
+\end{proof}
+
+Reindexing the indeterminates of \eqref{eq:master} from $X_1,\ldots,X_{2n-2}$
+to $X_0,\ldots,X_{m-1}$ (so that $X_k$ carries exponent
+$\lfloor S_{k+1}(\tau)/n \rfloor$ and the target product is
+$\prod_{k=0}^{m-1} (X_k^{k+1} - X_k^k)$), it suffices after base change to
+$\mathbb{C}$ to check equality on the Cartesian product $\Omega^m$, where
+$\Omega = \{(r + 2)^n : r \in \mathbb{N}\} \subset \mathbb{C}$ is infinite.
+Fix $x \in \Omega^m$ and write $x_k = s_k^n$ with $s_k = r_k + 2 \ge 2$ for
+each $0 \le k < m$; then $s_k \ne 0$, $x_k \ne 0$, and $z s_k \ne 1$ for every
+$z \in \mu_n$ since $(z s_k)^n = (r_k + 2)^n > 1$.
+
+Applying Lemma~\ref{lem:filter} to each factor
+$x_k^{\lfloor S_{k+1}(\tau)/n \rfloor}$ and expanding the product over
+$0 \le k < m$ yields
+\begin{equation}\label{eq:qn-fourier}
+  Q_n(x) = \frac{1}{n^m} \sum_{z \in \mu_n^m} \sum_{\tau \in S_L} \sgn(\tau)
+    \Biggl(\prod_{k=0}^{m-1} (z_k s_k)^{S_{k+1}(\tau)}\Biggr)
+    \Biggl(\prod_{k=0}^{m-1} \frac{1 - x_k^{-1}}{1 - (z_k s_k)^{-1}}\Biggr).
+\end{equation}
+Define the suffix products
+\begin{equation}\label{eq:suffix}
+  T_j = \prod_{k=j}^{m-1} s_k,
+  \qquad
+  \xi_j(z) = \prod_{k=j}^{m-1} z_k
+  \qquad (0 \le j < m),
+\end{equation}
+and assemble the vector $w(z) = (w_0, w_1, \ldots, w_{L-1}) \in
+(\mathbb{C}^\times)^L$ given by
+\begin{equation}\label{eq:w-def}
+  w_a = \begin{cases}
+    \xi_a(z)\,T_a, & \text{if } 0 \le a < m, \\
+    1, & \text{if } a = m = L - 1,
+  \end{cases}
+\end{equation}
+so that $w_k = (z_k s_k)\,w_{k+1}$ for every $0 \le k < m$. Identifying
+$\tau \in S_L$ with a permutation of $\{0,\ldots,L-1\}$ via
+$S_{k+1}(\tau) = \sum_{a=0}^k (\tau(a) + 1)$ and reversing the order of product
+by Abel summation gives
+\[
+  \prod_{k=0}^{m-1} (z_k s_k)^{S_{k+1}(\tau)}
+  = \prod_{a=0}^{L-1}
+      \Biggl(\prod_{k=a}^{m-1} (z_k s_k)\Biggr)^{\tau(a) + 1}
+  = \prod_{a=0}^{L-1} w_a^{\tau(a) + 1}
+  = \Biggl(\prod_{j=0}^{m-1} w_j\Biggr) \prod_{a=0}^{L-1} w_a^{\tau(a)},
+\]
+since $w_{L-1} = 1$. Summing over $\tau \in S_L$ evaluates
+$\sum_{\tau \in S_L} \sgn(\tau)\prod_{a=0}^{L-1} w_a^{\tau(a)}$ as the
+Vandermonde product $\prod_{0 \le a < b < L} (w_b - w_a)$. Separate this
+product into its $m$ adjacent factors ($b = a + 1$) and its non-adjacent
+factors ($b \ge a + 2$). Because $w_k = (z_k s_k)\,w_{k+1}$, each adjacent
+factor satisfies
+\[
+  w_{k+1} - w_k = w_{k+1}(1 - z_k s_k) = -w_k\bigl(1 - (z_k s_k)^{-1}\bigr),
+\]
+canceling the denominator $1 - (z_k s_k)^{-1}$ in \eqref{eq:qn-fourier} and
+contributing a second factor of $w_k$ together with $-(1 - x_k^{-1}) =
+x_k^{-1} - 1$:
+\begin{equation}\label{eq:adj-cancel}
+  \Biggl(\prod_{k=0}^{m-1} (w_{k+1} - w_k)\Biggr)
+  \Biggl(\prod_{k=0}^{m-1} \frac{1 - x_k^{-1}}{1 - (z_k s_k)^{-1}}\Biggr)
+  = \Biggl(\prod_{k=0}^{m-1} (x_k^{-1} - 1)\Biggr)
+    \Biggl(\prod_{j=0}^{m-1} w_j\Biggr).
+\end{equation}
+The suffix-product map $z \mapsto \xi(z)$ in \eqref{eq:suffix} is a bijection
+from $\mu_n^m$ onto $\mu_n^m$ (with inverse $z_k = \xi_k \xi_{k+1}^{-1}$ for
+$0 \le k < m - 1$ and $z_{m-1} = \xi_{m-1}$). Reindexing \eqref{eq:qn-fourier}
+by $\xi \in \mu_n^m$ reduces $Q_n(x)$ to the denominator-free average
+\begin{equation}\label{eq:qn-fn}
+  Q_n(x) = \Biggl(\prod_{k=0}^{m-1} (x_k^{-1} - 1)\Biggr)\,\mathcal{F}_n(T),
+\end{equation}
+where, for any $T = (T_0,\ldots,T_{m-1}) \in \mathbb{C}^m$ with
+$w_a(T, \xi) = \xi_a T_a$ ($0 \le a < m$) and $w_m(T, \xi) = 1$,
+\begin{equation}\label{eq:fn-def}
+  \mathcal{F}_n(T)
+  = \frac{1}{n^m} \sum_{\xi \in \mu_n^m}
+    \Biggl(\prod_{j=0}^{m-1} w_j(T, \xi)^2\Biggr)
+    \prod_{\substack{0 \le a,b < L \\ a + 2 \le b}}
+      \bigl(w_b(T, \xi) - w_a(T, \xi)\bigr).
+\end{equation}
+
+\subsection{Multiplicative degree pinching}\label{subsec:pinch}
+
+\begin{lemma}[Degree-pinching factorization]\label{lem:deg-pinch}
+For every integer $n \ge 2$ and every $T = (T_0,\ldots,T_{m-1}) \in
+\mathbb{C}^m$,
+\begin{equation}\label{eq:deg-pinch}
+  \mathcal{F}_n(T) = \mathcal{F}_n(1,\ldots,1) \prod_{j=0}^{m-1} T_j^n.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal{P} = \{(a, b) \in \{0,\ldots,L-1\}^2 : a + 2 \le b\}$. Expanding
+the product over $\mathcal{P}$ across all subsets $A \subseteq \mathcal{P}$
+(selecting $w_b$ for $(a, b) \in A$ and $-w_a$ for
+$(a, b) \in \mathcal{P} \setminus A$) writes the summand of \eqref{eq:fn-def}
+as
+\[
+  \sum_{A \subseteq \mathcal{P}} (-1)^{|\mathcal{P} \setminus A|}
+    \prod_{j=0}^{m-1} (\xi_j T_j)^{d_A(j)},
+\]
+where, for each $0 \le j < m$ (using $w_{L-1} = 1$),
+\[
+  d_A(j) = 2 + \bigl|\{(a, b) \in A : b = j\}\bigr|
+    + \bigl|\{(a, b) \in \mathcal{P} \setminus A : a = j\}\bigr|.
+\]
+Clearly $d_A(j) \ge 2$. To bound $d_A(j)$ from above, project
+$\{(a, b) \in A : b = j\}$ onto its first coordinate $a$ and
+$\{(a, b) \in \mathcal{P} \setminus A : a = j\}$ onto its second coordinate
+$b$. The two images are disjoint ($a \le j - 2$ versus $b \ge j + 2$) and both
+lie in $\{0,\ldots,L-1\} \setminus \{j, j + 1\}$ (since $j + 1 < L = 2n - 1$
+for all $j < m = 2n - 2$). Hence
+\[
+  d_A(j) \le 2 + (L - 2) = L = 2n - 1 < 2n.
+\]
+Averaging over $\xi \in \mu_n^m$ evaluates
+$n^{-m}\sum_{\xi \in \mu_n^m} \prod_{j=0}^{m-1} \xi_j^{d_A(j)}
+= \prod_{j=0}^{m-1} \bigl(n^{-1}\sum_{z \in \mu_n} z^{d_A(j)}\bigr)$. Because
+$n$ is the unique multiple of $n$ in $[2, 2n - 1]$, relation \eqref{eq:orth}
+shows that $A \subseteq \mathcal{P}$ survives if and only if $d_A(j) = n$ for
+every $0 \le j < m$. Every surviving subset therefore carries the identical
+monomial $\prod_{j=0}^{m-1} T_j^n$:
+\[
+  \mathcal{F}_n(T)
+  = \Biggl(\sum_{\substack{A \subseteq \mathcal{P} \\
+      \forall j,\,d_A(j) = n}} (-1)^{|\mathcal{P} \setminus A|}\Biggr)
+    \prod_{j=0}^{m-1} T_j^n.
+\]
+Evaluating at $T = (1,\ldots,1)$ identifies the scalar factor as
+$\mathcal{F}_n(1,\ldots,1)$.
+\end{proof}
+
+When $T_j = \prod_{k=j}^{m-1} s_k$ with $s_k^n = x_k$, we have
+$\prod_{j=0}^{m-1} T_j^n = \prod_{j=0}^{m-1} \prod_{k=j}^{m-1} x_k =
+\prod_{k=0}^{m-1} x_k^{k+1}$. Multiplying by $\prod_{k=0}^{m-1} (x_k^{-1} - 1)$
+in \eqref{eq:qn-fn} and using the fact that $m = 2n - 2$ is even yields
+\[
+  \Biggl(\prod_{k=0}^{m-1} (x_k^{-1} - 1)\Biggr)
+  \Biggl(\prod_{j=0}^{m-1} T_j^n\Biggr)
+  = \prod_{k=0}^{m-1} (x_k^k - x_k^{k+1})
+  = (-1)^m \prod_{k=0}^{m-1} (x_k^{k+1} - x_k^k)
+  = \prod_{k=0}^{m-1} (x_k^{k+1} - x_k^k).
+\]
+Theorem~\ref{thm:master} therefore reduces to proving
+$\mathcal{F}_n(1,\ldots,1) = 1$.
+
+\subsection{Non-adjacent block tilings and partial-fraction telescoping}\label{subsec:tiling}
+
+\begin{lemma}[Constant evaluation]\label{lem:const-one}
+For every integer $n \ge 2$, one has $\mathcal{F}_n(1,\ldots,1) = 1$.
+\end{lemma}
+
+\begin{proof}
+At $T = (1,\ldots,1)$, a tuple $\xi \in \mu_n^m$ extends to
+$w = (\xi_0,\ldots,\xi_{m-1}, 1) \in \mu_n^{2n-1}$, whose summand in
+\eqref{eq:fn-def} is nonzero if and only if $w_a \ne w_b$ whenever
+$a + 2 \le b$. For any such non-adjacent tuple $w$, each fiber
+$F_z = \{0 \le a < 2n - 1 : w_a = z\}$ ($z \in \mu_n$) has size at most $2$,
+and any fiber of size $2$ consists of two consecutive indices. Since
+$\sum_{z \in \mu_n} |F_z| = 2n - 1$ and $|\mu_n| = n$, comparing with $2n$
+shows that one fiber $F_{z_0} = \{s\}$ is a singleton and the remaining $n - 1$
+fibers are adjacent pairs. Pairing consecutive indices to the left of $s$
+forces $s = 2r$ with $r \in \{0,\ldots,n-1\}$ and partitions
+$\{0,\ldots,2n-2\}$ into $n$ consecutive blocks $B_0,\ldots,B_{n-1}$ with
+$B_r = \{2r\}$ ($|B_r| = 1$), $B_i = \{2i, 2i + 1\}$ for $i < r$, and
+$B_i = \{2i - 1, 2i\}$ for $i > r$ ($|B_i| = 2$ for $i \ne r$). On each block
+$B_i$, $w$ takes a constant value $u_i \in \mu_n$, where
+$(u_0,\ldots,u_{n-1})$ enumerates $\mu_n$ without repetition and satisfies
+$u_{n-1} = w_{2n-2} = 1$. Conversely, every singleton index
+$r \in \{0,\ldots,n-1\}$ and ordering $(u_0,\ldots,u_{n-2})$ of
+$\mu_n \setminus \{1\}$ (with $u_{n-1} = 1$) determines a unique surviving
+tuple $\xi \in \mu_n^m$.
+
+Fix $(r, u)$. Multiplying the non-adjacent product by the $n - 1$ adjacent
+block-boundary differences $u_{i+1} - u_i$ ($0 \le i \le n - 2$) produces the
+full inter-block product
+\[
+  \Biggl(\prod_{i=0}^{n-2} (u_{i+1} - u_i)\Biggr)
+  \prod_{\substack{0 \le a,b < 2n-1 \\ a + 2 \le b}} (w_b - w_a)
+  = \prod_{0 \le i < k < n} (u_k - u_i)^{|B_i|\,|B_k|}.
+\]
+Here $|B_i|\,|B_k| = 4$ if $i, k \ne r$ and $|B_i|\,|B_k| = 2$ if
+$r \in \{i, k\}$. Multiplying by $\prod_{k \ne r} (u_r - u_k)^2$ (using
+$(u_k - u_r)^2 = (u_r - u_k)^2$) raises every exponent to $4$:
+\[
+  \Biggl(\prod_{0 \le i < k < n} (u_k - u_i)^{|B_i|\,|B_k|}\Biggr)
+  \Biggl(\prod_{k \ne r} (u_r - u_k)^2\Biggr)
+  = \prod_{0 \le i < k < n} (u_k - u_i)^4
+  = \Biggl(\prod_{i=0}^{n-1} \prod_{k \ne i} (u_i - u_k)\Biggr)^2.
+\]
+By the second and third identities in \eqref{eq:root-prods},
+$\prod_{k \ne i} (u_i - u_k) = n u_i^{-1}$ for every $i$, so
+\[
+  \Biggl(\prod_{i=0}^{n-1} \prod_{k \ne i} (u_i - u_k)\Biggr)^2
+  = n^{2n} \Biggl(\prod_{i=0}^{n-1} u_i\Biggr)^{-2} = n^{2n},
+  \qquad
+  \prod_{k \ne r} (u_r - u_k)^2 = n^2 u_r^{-2}.
+\]
+Dividing by $n^2 u_r^{-2}$ yields
+$\prod_{0 \le i < k < n} (u_k - u_i)^{|B_i|\,|B_k|} = n^{2n-2} u_r^2$.
+Meanwhile, since $w_{2n-2}^2 = 1$, the prefactor $\prod_{j=0}^{m-1} w_j^2$
+equals
+\[
+  \prod_{i=0}^{n-1} u_i^{2|B_i|}
+  = u_r^{-2} \Biggl(\prod_{i=0}^{n-1} u_i^2\Biggr)^2
+  = u_r^{-2}.
+\]
+The factors $u_r^{-2}$ and $u_r^2$ cancel for every $r \in \{0,\ldots,n-1\}$,
+leaving the $r$-independent evaluation
+\begin{equation}\label{eq:block-val}
+  \Biggl(\prod_{j=0}^{m-1} w_j^2\Biggr)
+  \prod_{\substack{0 \le a,b < 2n-1 \\ a + 2 \le b}} (w_b - w_a)
+  = \frac{n^{2n-2}}{\prod_{i=0}^{n-2} (u_{i+1} - u_i)}.
+\end{equation}
+
+To sum \eqref{eq:block-val} over all $(n - 1)!$ orderings of
+$\mu_n \setminus \{1\}$, define for any $z_0 \in \mathbb{C}$ and finite list
+$(q_0,\ldots,q_{t-1})$ of distinct elements of $\mathbb{C} \setminus \{z_0\}$
+the chain product $\Delta_{z_0}() = 1$, $\Delta_{z_0}(a) = z_0 - a$, and
+$\Delta_{z_0}(a, b, q_2, \ldots) = (b - a)\,\Delta_{z_0}(b, q_2, \ldots)$. For
+every $x \notin \{z_0, q_0, \ldots, q_{t-1}\}$, inserting $x$ into each of the
+$t + 1$ positions satisfies
+\begin{equation}\label{eq:insert}
+  \sum_{k=0}^t
+    \frac{1}{\Delta_{z_0}\bigl(\ins_k(x; q_0,\ldots,q_{t-1})\bigr)}
+  = \frac{1}{(z_0 - x)\,\Delta_{z_0}(q_0,\ldots,q_{t-1})}.
+\end{equation}
+Indeed, \eqref{eq:insert} is immediate for $t = 0$, reduces for $t = 1$ to
+$\frac{1}{(a - x)(z_0 - a)} + \frac{1}{(x - a)(z_0 - x)}
+= \frac{1}{(z_0 - x)(z_0 - a)}$, and follows for $t \ge 2$ on a list
+$(a, b, \widetilde{q})$ by separating the slots $k = 0$ and $k = 1$, applying
+the induction hypothesis to $(b, \widetilde{q})$ on the slots $k \ge 2$, and
+using the algebraic identity
+\[
+  \frac{1}{(a - x)(b - a)} + \frac{1}{(x - a)(b - x)}
+    + \frac{1}{b - a}\biggl(\frac{1}{z_0 - x} - \frac{1}{b - x}\biggr)
+  = \frac{1}{(z_0 - x)(b - a)},
+\]
+after multiplying throughout by $\Delta_{z_0}(b, \widetilde{q})^{-1}$.
+Iterating \eqref{eq:insert} gives, for any distinct
+$v_0,\ldots,v_{t-1} \in \mathbb{C} \setminus \{z_0\}$,
+\begin{equation}\label{eq:chain-sum}
+  \sum_{\pi \in S_t}
+    \frac{1}{\Delta_{z_0}(v_{\pi(0)},\ldots,v_{\pi(t-1)})}
+  = \prod_{i=0}^{t-1} \frac{1}{z_0 - v_i}.
+\end{equation}
+Specializing \eqref{eq:chain-sum} to $z_0 = 1$ and
+$\{v_0,\ldots,v_{n-2}\} = \mu_n \setminus \{1\}$ and combining with
+\eqref{eq:block-val} and the first identity of \eqref{eq:root-prods} gives
+\[
+  \mathcal{F}_n(1,\ldots,1)
+  = \frac{1}{n^{2n-2}} \sum_{r=0}^{n-1} n^{2n-2}
+    \sum_{\pi \in S_{n-1}}
+      \frac{1}{\Delta_1(v_{\pi(0)},\ldots,v_{\pi(n-2)})}
+  = n \prod_{z \in \mu_n \setminus \{1\}} \frac{1}{1 - z}
+  = n \cdot \frac{1}{n} = 1,
+\]
+completing the proof of Lemma~\ref{lem:const-one} and hence of
+\eqref{eq:master}.
+\end{proof}
+
+\section{Quotient-fiber localization on late-growing permutations}\label{sec:fiber}
+
+To obtain \eqref{eq:perm-fiber} from \eqref{eq:master}, expand the right-hand
+side of \eqref{eq:master} over subsets $A \subseteq \{1,\ldots,2n-2\}$:
+\[
+  \prod_{k=1}^{2n-2} \bigl(X_k^k - X_k^{k-1}\bigr)
+  = \sum_{A \subseteq \{1,\ldots,2n-2\}} (-1)^{2n - 2 - |A|}
+    \Biggl(\prod_{k \in A} X_k^k\Biggr)
+    \Biggl(\prod_{k \notin A} X_k^{k-1}\Biggr).
+\]
+These $2^{2n-2}$ monomials are pairwise distinct and correspond bijectively to
+tuples $c = (c_1,\ldots,c_{2n-2}) \in \prod_{k=1}^{2n-2} \{k - 1, k\}$ via
+$A = \{k : c_k = k\}$, with $2n - 2 - |A| = \sum_{k=1}^{2n-2} (k - c_k)$.
+Extracting $[X_1^{c_1}\ldots X_{2n-2}^{c_{2n-2}}]$ on both sides of
+\eqref{eq:master} yields \eqref{eq:perm-fiber}.
+
+To pass from $S_{2n-1}$ to $\Phi_n$, define the bijection
+$\Lambda_n : S_{2n-1} \to \{\sigma \in S_{2n} : \sigma(0) = 0\}$ (with
+$S_{2n-1}$ acting on $\{0,\ldots,2n-2\}$ and $S_{2n}$ on $\{0,\ldots,2n-1\}$)
+by $(\Lambda_n \tau)(0) = 0$ and $(\Lambda_n \tau)(2n - 1 - j) = \tau(j) + 1$
+for $0 \le j \le 2n - 2$. Equivalently, $\Lambda_n \tau$ embeds
+$\tau \circ \rev_{2n-1}$ onto $\{1,\ldots,2n-1\}$ while fixing $0$. Since the
+reversal permutation $\rev_{2n-1}$ decomposes into the $n - 1$ disjoint
+transpositions $(i, 2n - 2 - i)$ for $0 \le i < n - 1$ (fixing $n - 1$), its
+sign is $(-1)^{n-1}$, and hence
+\begin{equation}\label{eq:lambda-sgn}
+  \sgn(\Lambda_n \tau) = (-1)^{n-1}\,\sgn(\tau)
+  \qquad (\tau \in S_{2n-1}),
+\end{equation}
+while for every $1 \le k \le 2n - 1$,
+\begin{equation}\label{eq:lambda-sum}
+  R_k(\Lambda_n \tau)
+  = \sum_{j=0}^{k-1} (\Lambda_n \tau)(2n - 1 - j)
+  = \sum_{j=0}^{k-1} (\tau(j) + 1)
+  = S_k(\tau).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fiber}]
+Fix $q = (q_1,\ldots,q_{2n-1}) \in \mathbb{N}^{2n-1}$ and let
+$\Phi_n(q) = \{\sigma \in \Phi_n : \lfloor E_k(\sigma)/n \rfloor = q_k
+\text{ for all } 1 \le k \le 2n - 1\}$. By Section~\ref{subsec:monomial}, every
+$\sigma \in \Phi_n$ obeys $E_k(\sigma) \ge n$ (so
+$\lfloor E_k(\sigma)/n \rfloor \ge 1$) for all $1 \le k \le 2n - 1$, together
+with $E_{2n-1}(\sigma) = n$ (so $\lfloor E_{2n-1}(\sigma)/n \rfloor = 1$).
+Hence if $q_k = 0$ for some $k$ or $q_{2n-1} \ne 1$, then
+$\Phi_n(q) = \emptyset$ and both sides of \eqref{eq:phi-fiber} vanish.
+
+Assume now that $q_k \ge 1$ for all $1 \le k \le 2n - 1$ and $q_{2n-1} = 1$,
+and put $c_k = (k - 1) + q_k \ge k$ for $1 \le k \le 2n - 2$. By
+\eqref{eq:lambda-sum}, a permutation $\tau \in S_{2n-1}$ satisfies
+$\lfloor S_k(\tau)/n \rfloor = c_k$ for all $1 \le k \le 2n - 2$ if and only if
+$S_k(\tau) \ge kn$ (giving $E_k(\Lambda_n \tau) = S_k(\tau) - (k - 1)n \ge n$)
+and
+\[
+  \left\lfloor \frac{E_k(\Lambda_n \tau)}{n} \right\rfloor
+  = \left\lfloor \frac{S_k(\tau)}{n} \right\rfloor - (k - 1)
+  = c_k - (k - 1) = q_k
+\]
+for all $1 \le k \le 2n - 2$, while $E_{2n-1}(\Lambda_n \tau) = n$ and
+$\lfloor E_{2n-1}(\Lambda_n \tau)/n \rfloor = 1 = q_{2n-1}$ hold automatically.
+Thus $\Lambda_n$ maps
+$\{\tau \in S_{2n-1} : \forall k,\,\lfloor S_k(\tau)/n \rfloor = c_k\}$
+bijectively onto $\Phi_n(q)$. By \eqref{eq:lambda-sgn} and
+\eqref{eq:perm-fiber},
+\[
+  \sum_{\sigma \in \Phi_n(q)} \sgn(\sigma)
+  = (-1)^{n-1} \sum_{\substack{\tau \in S_{2n-1} \\
+      \forall k,\,\lfloor S_k(\tau)/n \rfloor = c_k}} \sgn(\tau).
+\]
+Since $c_k = (k - 1) + q_k$ with $q_k \ge 1$, membership $c_k \in \{k - 1, k\}$
+holds if and only if $q_k = 1$ (so $c_k = k$ and $k - c_k = 0$). Combined with
+$q_{2n-1} = 1$, the sum equals $(-1)^{n-1}$ if $q = (1,\ldots,1)$ and $0$
+otherwise, proving \eqref{eq:phi-fiber}.
+
+To deduce \eqref{eq:phi-prod}, partition $\Phi_n$ into fibers $\Phi_n(q)$ by
+$\sigma \mapsto (\lfloor E_1(\sigma)/n \rfloor,\ldots,
+\lfloor E_{2n-1}(\sigma)/n \rfloor)$; the weight $\prod_{k=1}^{2n-1} g_k(q_k)$
+is constant on each fiber, and \eqref{eq:phi-fiber} annihilates every fiber
+other than $q = (1,\ldots,1)$, leaving
+$(-1)^{n-1}\prod_{k=1}^{2n-1} g_k(1)$. Specializing to $R = \mathbb{Z}$ and
+$g_k(q) = q$ yields \eqref{eq:floor-prod}, while $g_k(q) = 1$ recovers
+\eqref{eq:parity} \cite{SK26c}.
+\end{proof}
+
+\section{Exact \texorpdfstring{$p$}{p}-adic valuation, leading residue, and numerical data}\label{sec:padic}
+
+\subsection{Sharp excess bounds and Wilson congruences}\label{subsec:wilson}
+
+\begin{lemma}[Sharp excess upper bound]\label{lem:excess-bound}
+For every integer $n \ge 1$, every $\sigma \in S_{2n}$, and every
+$1 \le k \le 2n - 1$,
+\begin{equation}\label{eq:excess-bound}
+  2 E_k(\sigma) \le n(n + 1).
+\end{equation}
+In particular, if $n \ge 2$, then $E_k(\sigma) < n^2$ for every
+$1 \le k \le 2n - 1$.
+\end{lemma}
+
+\begin{proof}
+The partial sum $R_k(\sigma)$ adds $k$ distinct elements of
+$\{0, 1, \ldots, 2n - 1\}$ and therefore cannot exceed
+$(2n - k) + (2n - k + 1) + \ldots + (2n - 1)$, giving
+$2 R_k(\sigma) \le k(4n - k - 1)$. Subtracting $2(k - 1)n$ yields
+\[
+  2 E_k(\sigma)
+  \le k(2n - k - 1) + 2n
+  = n(n + 1) - (k - n)(k - n + 1)
+  \le n(n + 1),
+\]
+since the product $(k - n)(k - n + 1)$ of two consecutive integers is always
+nonnegative (and vanishes at $k = n - 1$ and $k = n$, so the bound
+$\lfloor n(n + 1)/2 \rfloor$ is attained). When $n \ge 2$, one has
+$n(n + 1) < 2n^2$ and thus $E_k(\sigma) < n^2$.
+\end{proof}
+
+\begin{lemma}[Falling-factorial Wilson congruence]\label{lem:ff-wilson}
+Let $p$ be a prime and let $E$ be an integer satisfying $p \le E < p^2$. Then
+$p \mid E^{\underline{p}}$ and
+\begin{equation}\label{eq:ff-wilson}
+  \frac{E^{\underline{p}}}{p}
+  \equiv -\left\lfloor \frac{E}{p} \right\rfloor \pmod{p}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $E = qp + r$ with $q = \lfloor E/p \rfloor \in \{1,\ldots,p-1\}$ and
+$0 \le r \le p - 1$. Among the $p$ factors $E - j$ ($0 \le j \le p - 1$), the
+unique multiple of $p$ occurs at $j = r$, where $E - r = qp$. Separating $j = r$
+gives $p \mid E^{\underline{p}}$ and
+\[
+  \frac{E^{\underline{p}}}{p}
+  = q \prod_{\substack{0 \le j < p \\ j \ne r}} (E - j).
+\]
+As $j$ runs over $\{0,\ldots,p-1\} \setminus \{r\}$, the residue
+$E - j \equiv r - j \pmod{p}$ traverses $(\mathbb{Z}/p\mathbb{Z})^\times$ once.
+By Wilson's theorem, $(p - 1)! \equiv -1 \pmod{p}$, so
+$E^{\underline{p}}/p \equiv -q \pmod{p}$.
+\end{proof}
+
+\begin{lemma}[Superfactorial Wilson congruence]\label{lem:sf-wilson}
+For every prime $p$, one has $p^p \mid G(2p)$, $p \nmid G(p)$, and
+\begin{equation}\label{eq:sf-wilson}
+  \frac{G(2p)}{p^p} \equiv (-1)^p\,G(p)^2 \pmod{p}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Factor $G(2p) = \prod_{k=0}^{2p-1} k! = G(p)\prod_{r=0}^{p-1} (p + r)!$ and
+rewrite each term as $(p + r)! = p\,(p - 1)!\prod_{j=1}^r (p + j)$. Extracting
+$p$ from all $p$ factors yields $p^p \mid G(2p)$ and
+\[
+  \frac{G(2p)}{p^p}
+  = G(p)\,\bigl((p - 1)!\bigr)^p \prod_{r=0}^{p-1} \prod_{j=1}^r (p + j).
+\]
+Modulo $p$, one has $\prod_{j=1}^r (p + j) \equiv r! \pmod{p}$ (whose product
+over $0 \le r \le p - 1$ is $G(p)$) and $(p - 1)! \equiv -1 \pmod{p}$ by
+Wilson's theorem, giving $G(2p)/p^p \equiv (-1)^p\,G(p)^2 \pmod{p}$. Finally,
+each $r!$ for $0 \le r \le p - 1$ is a product of integers in $\{1,\ldots,p-1\}$
+and hence coprime to $p$, so $p \nmid G(p)$.
+\end{proof}
+
+\subsection{Proof of Theorems~\ref{thm:padic} and~\ref{thm:found}(iv)}\label{subsec:main-proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:padic} and~\ref{thm:found}\textup{(iv)}]
+Let $p$ be any prime ($p \ge 2$). For every $\sigma \in \Phi_p$ and every
+$1 \le k \le 2p - 1$, we have $p \le E_k(\sigma) < p^2$ by \eqref{eq:phi} and
+Lemma~\ref{lem:excess-bound}. Applying Lemma~\ref{lem:ff-wilson} to each of the
+$2p - 1$ factors in $L(p)$ yields $p^{2p-1} \mid L(p)$ and
+\[
+  \frac{L(p)}{p^{2p-1}}
+  = \sum_{\sigma \in \Phi_p} \sgn(\sigma)
+      \prod_{k=1}^{2p-1} \frac{E_k(\sigma)^{\underline{p}}}{p}
+  \equiv (-1)^{2p-1} \sum_{\sigma \in \Phi_p} \sgn(\sigma)
+      \prod_{k=1}^{2p-1} \left\lfloor \frac{E_k(\sigma)}{p} \right\rfloor
+  \pmod{p}.
+\]
+Since $2p - 1$ is odd, $(-1)^{2p-1} = -1$, and Theorem~\ref{thm:fiber}(iii) at
+$n = p$ gives
+\begin{equation}\label{eq:lp-mod}
+  \frac{L(p)}{p^{2p-1}} \equiv -(-1)^{p-1} = (-1)^p \pmod{p}.
+\end{equation}
+
+Dividing $a(p)\,G(2p) = L(p)$ from \eqref{eq:late-formula} by $p^p$ produces
+\begin{equation}\label{eq:div-pp}
+  a(p)\,\frac{G(2p)}{p^p} = p^{p-1}\,\frac{L(p)}{p^{2p-1}}.
+\end{equation}
+By Lemma~\ref{lem:sf-wilson}, $G(2p)/p^p \equiv (-1)^p\,G(p)^2 \not\equiv 0
+\pmod{p}$, so $\gcd(p^{p-1}, G(2p)/p^p) = 1$, and Euclid's lemma yields
+$p^{p-1} \mid a(p)$. Canceling $p^{p-1}$ from \eqref{eq:div-pp} gives the exact
+integer relation
+\begin{equation}\label{eq:quot-id}
+  \frac{a(p)}{p^{p-1}}\,\frac{G(2p)}{p^p} = \frac{L(p)}{p^{2p-1}}.
+\end{equation}
+Reducing \eqref{eq:quot-id} modulo $p$ via \eqref{eq:sf-wilson} and
+\eqref{eq:lp-mod} yields
+$(-1)^p\,(a(p)/p^{p-1})\,G(p)^2 \equiv (-1)^p \pmod{p}$; multiplying by
+$(-1)^p$ establishes \eqref{eq:leading}. In particular
+$p \nmid (a(p)/p^{p-1})$, so $p^p \nmid a(p)$ and $a(p)/p^{p-1} > 0$, whence
+\[
+  v_p(a(p)) = v_p(p^{p-1}) + v_p\bigl(a(p)/p^{p-1}\bigr)
+  = (p - 1) + 0 = p - 1,
+\]
+proving \eqref{eq:vp} and completing Theorem~\ref{thm:padic}.
+
+Lastly, combining \eqref{eq:late-formula} and \eqref{eq:dn-fact} at $n = p$
+gives $L(p) = (p!)^{2p-1} D(p) = p^{2p-1}((p - 1)!)^{2p-1} D(p)$, so
+$L(p)/p^{2p-1} = ((p - 1)!)^{2p-1} D(p)$. Reducing modulo $p$ via Wilson's
+theorem and \eqref{eq:lp-mod} yields $-D(p) \equiv (-1)^p \pmod{p}$, or
+$D(p) \equiv -(-1)^p \pmod{p}$. For odd $p$, $-(-1)^p = 1$; for $p = 2$,
+$-(-1)^2 = -1 \equiv 1 \pmod{2}$. Thus $D(p) \equiv 1 \pmod{p}$ for every prime
+$p$.
+\end{proof}
+
+\subsection{Numerical illustrations}\label{subsec:tables}
+
+Table~\ref{tab:values} lists $a(n)$, the reduced balanced-interval constant
+$D(n) = a(n)\,G(2n)/(n!)^{2n-1}$, and their prime factorizations for
+$1 \le n \le 5$; note $D(2) = 3 \equiv 1 \pmod{2}$,
+$D(3) = 400 \equiv 1 \pmod{3}$, and
+$D(5) = 681053872728096 \equiv 1 \pmod{5}$. Table~\ref{tab:fibers} illustrates
+the quotient-fiber localization of Theorem~\ref{thm:fiber} for $1 \le n \le 5$:
+every non-unit fiber $\Phi_n(q)$ has signed sum $0$, while the unit fiber
+$\Phi_n(1,\ldots,1)$ carries the entire signed sum $(-1)^{n-1}$.
+Table~\ref{tab:primes} confirms Theorems~\ref{thm:padic}
+and~\ref{thm:found}(iv) across all six primes $p \in \{2, 3, 5, 7, 11, 13\}$
+in the tabulated range of OEIS A392714 \cite{Sha26}.
+
+\begin{table}[ht]
+\centering
+\caption{Exact values and prime factorizations of $a(n)$ (OEIS A392714) and
+$D(n)$ for $1 \le n \le 5$.}\label{tab:values}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrlrl@{}}
+\toprule
+$n$ & $a(n)$ & Factorization of $a(n)$ & $D(n)$ & Factorization of $D(n)$ \\
+\midrule
+$1$ & $1$ & $1$ & $1$ & $1$ \\
+$2$ & $2$ & $2$ & $3$ & $3$ \\
+$3$ & $90$ & $2 \cdot 3^2 \cdot 5$ & $400$ & $2^4 \cdot 5^2$ \\
+$4$ & $586656$ & $2^5 \cdot 3^3 \cdot 7 \cdot 97$ & $16041375$ & $3^3 \cdot 5^3 \cdot 7^2 \cdot 97$ \\
+$5$ & $1915103977500$ & $2^2 \cdot 3 \cdot 5^4 \cdot 7 \cdot 79 \cdot 103 \cdot 4483$ & $681053872728096$ & $2^5 \cdot 3^5 \cdot 7^4 \cdot 79 \cdot 103 \cdot 4483$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Late-growing permutation counts, nonempty quotient fibers, unit-fiber
+parity split, and signed floor products \eqref{eq:floor-prod} for
+$1 \le n \le 5$.}\label{tab:fibers}
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$n$ & $|\Phi_n|$ & $|\Phi_n^+|$ & $|\Phi_n^-|$ & Fibers &
+$|\Phi_n(1,\ldots,1)|$ $(+, -)$ & Floor sum \\
+\midrule
+$1$ & $1$ & $1$ & $0$ & $1$ & $1$ $(1, 0)$ & $+1$ \\
+$2$ & $3$ & $1$ & $2$ & $1$ & $3$ $(1, 2)$ & $-1$ \\
+$3$ & $35$ & $18$ & $17$ & $4$ & $15$ $(8, 7)$ & $+1$ \\
+$4$ & $1001$ & $500$ & $501$ & $16$ & $217$ $(108, 109)$ & $-1$ \\
+$5$ & $53109$ & $26555$ & $26554$ & $80$ & $3249$ $(1625, 1624)$ & $+1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Verification of Theorems~\ref{thm:padic} and~\ref{thm:found}(iv) for
+all primes $p \le 13$ against OEIS A392714 \cite{Sha26}.}\label{tab:primes}
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$p$ & Digits of $a(p)$ & $v_p(a(p))$ & $G(p) \bmod p$ & $G(p)^2 \bmod p$ &
+$(a(p)/p^{p-1}) \bmod p$ & $D(p) \bmod p$ \\
+\midrule
+$2$ & $1$ & $1$ & $1$ & $1$ & $1$ & $1$ \\
+$3$ & $2$ & $2$ & $2$ & $1$ & $1$ & $1$ \\
+$5$ & $13$ & $4$ & $3$ & $4$ & $4$ & $1$ \\
+$7$ & $35$ & $6$ & $6$ & $1$ & $1$ & $1$ \\
+$11$ & $127$ & $10$ & $1$ & $1$ & $1$ & $1$ \\
+$13$ & $198$ & $12$ & $8$ & $12$ & $12$ & $1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Formal verification in Lean 4}\label{sec:lean}
+
+All definitions, intermediate lemmas, and main theorems of
+Sections~\ref{sec:intro}--\ref{sec:padic} are formalized and mechanically
+verified in Lean~4 with Mathlib in the single self-contained module
+\leandecl{OeisA392714.lean} (5,382 lines, namespace \leandecl{OeisA392714})
+over six pairwise independent Mathlib imports:
+\begin{itemize}
+\item \leandecl{Mathlib.Algebra.MvPolynomial.Funext},
+\item \leandecl{Mathlib.Analysis.SpecialFunctions.ExpDeriv},
+\item \leandecl{Mathlib.LinearAlgebra.Vandermonde},
+\item \leandecl{Mathlib.NumberTheory.Padics.PadicVal.Basic},
+\item \leandecl{Mathlib.NumberTheory.Wilson}, and
+\item \leandecl{Mathlib.RingTheory.RootsOfUnity.Complex}.
+\end{itemize}
+The development contains
+15 tactic-free public definitions, 20 exported theorems, and 68 private helper
+declarations, compiles without warnings under default heartbeat limits, and
+relies solely on Lean's three standard foundational axioms (\leandecl{propext},
+\leandecl{Classical.choice}, and \leandecl{Quot.sound}), with zero unproved
+goals, zero custom axioms, and zero reflection shortcuts. Tables~\ref{tab:defs}
+and~\ref{tab:thms} record the exact line-indexed correspondence between the
+paper and all 35 public declarations of \leandecl{OeisA392714.lean}.
+
+\begin{table}[ht]
+\centering
+\caption{Public definitions in \leandecl{OeisA392714.lean} (namespace
+\leandecl{OeisA392714}).}\label{tab:defs}
+\footnotesize
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Declaration & Line & Mathematical object \\
+\midrule
+\leandecl{weightedDerivComp} & \texttt{\#L55} & Iterated composition $\mathcal{C}_{n,m}(u_0,\ldots,u_{m-1})(f)$ \\
+\leandecl{alternatingDiffOp} & \texttt{\#L61} & Alternating operator $\mathcal{A}_n(w)(f)(x)$ \eqref{eq:alt-op} \\
+\leandecl{wronskian} & \texttt{\#L67} & Wronskian determinant $\Wr_n(w)(x)$ \eqref{eq:wronskian} \\
+\leandecl{IsWronskianConst} & \texttt{\#L73} & Defining smooth identity \eqref{eq:collapse} with $m > 0$ \\
+\leandecl{superfactorial} & \texttt{\#L82} & Barnes superfactorial $G(m) = \prod_{k=0}^{m-1} k!$ \eqref{eq:superfac} \\
+\leandecl{revStepSum} & \texttt{\#L86} & Reverse partial sum $R_k(\sigma)$ \eqref{eq:rev-excess} \\
+\leandecl{lateExcess} & \texttt{\#L91} & Late-growing excess $E_k(\sigma)$ \eqref{eq:rev-excess} \\
+\leandecl{lateGrowingPerms} & \texttt{\#L96} & Late-growing permutation set $\Phi_n$ \eqref{eq:phi} \\
+\leandecl{lateGrowingRawSum} & \texttt{\#L103} & Signed falling-factorial sum $L(n)$ \eqref{eq:late-formula} \\
+\leandecl{oeisA392714} & \texttt{\#L110} & Wronskian constant $a(n) = L(n)/G(2n)$ \\
+\leandecl{balancedIntervalChoices} & \texttt{\#L116} & Balanced interval selections on $\{0,\ldots,2n-1\}$ \\
+\leandecl{reducedWronskianConst} & \texttt{\#L128} & Reduced positive integer $D(n)$ \eqref{eq:dn-coeff} \\
+\leandecl{positiveRootProd} & \texttt{\#L133} & Positive-root polynomial $P_m$ \eqref{eq:pos-root} \\
+\leandecl{permPrefixSum} & \texttt{\#L140} & Shifted prefix sum $S_k(\tau)$ on $S_m$ \\
+\leandecl{quotientPoly} & \texttt{\#L145} & Prefix-sum quotient polynomial $Q_n$ \eqref{eq:qn-def} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Exported theorems in \leandecl{OeisA392714.lean} (namespace
+\leandecl{OeisA392714}).}\label{tab:thms}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Declaration & Line & Result \\
+\midrule
+\leandecl{reducedWronskianConst_pos_and_coeff} & \texttt{\#L1989} & $D(n) > 0$ and \eqref{eq:dn-coeff} (Thm.~\ref{thm:found}(iii)) \\
+\leandecl{alternatingDiffOp_eq_wronskian} & \texttt{\#L1999} & Smooth identity \eqref{eq:collapse} (Thm.~\ref{thm:found}(i)) \\
+\leandecl{oeisA392714_mul_superfactorial_eq_lateGrowingRawSum} & \texttt{\#L2027} & Formula \eqref{eq:late-formula} (Thm.~\ref{thm:found}(i)) \\
+\leandecl{oeisA392714_mul_superfactorial_eq_factorial_pow_mul_reduced} & \texttt{\#L2034} & Factorization \eqref{eq:dn-fact} (Thm.~\ref{thm:found}(iii)) \\
+\leandecl{oeisA392714_pos} & \texttt{\#L2043} & Positivity $a(n) > 0$ for $n \ge 1$ \\
+\leandecl{isWronskianConst_iff} & \texttt{\#L2051} & \leandecl{IsWronskianConst} iff $m = a(n)$ \\
+\leandecl{existsUnique_isWronskianConst} & \texttt{\#L2066} & Unique existence of $a(n)$ (Thm.~\ref{thm:found}(i)) \\
+\leandecl{exponential_vandermonde_identity} & \texttt{\#L2073} & Identity \eqref{eq:exp-vand} (Thm.~\ref{thm:found}(ii)) \\
+\leandecl{factorial_pow_le_padicValNat_mul_superfactorial} & \texttt{\#L2083} & Bound \eqref{eq:vq-lower} (Thm.~\ref{thm:found}(iii)) \\
+\leandecl{oeisA392714_one_and_two} & \texttt{\#L2098} & $a(1)=1$, $a(2)=2$, $D(1)=1$, $D(2)=3$ \\
+\leandecl{quotientPoly_eq_prod} & \texttt{\#L3758} & Factorization \eqref{eq:master} (Thm.~\ref{thm:master}) \\
+\leandecl{signedSum_perm_quotient_fiber} & \texttt{\#L4146} & $S_{2n-1}$ fiber sum \eqref{eq:perm-fiber} (Thm.~\ref{thm:master}) \\
+\leandecl{signedSum_lateGrowing_quotient_fiber} & \texttt{\#L4446} & $\Phi_n$ fiber sum \eqref{eq:phi-fiber} (Thm.~\ref{thm:fiber}(i)) \\
+\leandecl{signedSum_lateGrowing_prod_quotient} & \texttt{\#L4592} & Product identity \eqref{eq:phi-prod} (Thm.~\ref{thm:fiber}(ii)) \\
+\leandecl{lateGrowing_even_sub_odd} & \texttt{\#L4662} & Parity identity \eqref{eq:parity} (after \cite{SK26c}) \\
+\leandecl{lateGrowing_signed_floor_prod} & \texttt{\#L4695} & Floor product \eqref{eq:floor-prod} (Thm.~\ref{thm:fiber}(iii)) \\
+\leandecl{oeisA392714_prime_dvd_and_leading_modEq} & \texttt{\#L4979} & $p^{p-1} \mid a(p)$, $p^p \nmid a(p)$, \eqref{eq:leading} (Thm.~\ref{thm:padic}(i)) \\
+\leandecl{padicValNat_oeisA392714_prime} & \texttt{\#L5054} & $v_p(a(p)) = p - 1$ \eqref{eq:vp} (Thm.~\ref{thm:padic}(ii)) \\
+\leandecl{reducedWronskianConst_modEq_one} & \texttt{\#L5066} & $D(p) \equiv 1 \pmod{p}$ \eqref{eq:dp-mod} (Thm.~\ref{thm:found}(iv)) \\
+\leandecl{oeisA392714_three} & \texttt{\#L5138} & $a(3)=90$, $D(3)=400$ (Thm.~\ref{thm:found}(v)) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{10}
+
+\bibitem{Dzh14}
+Askar Dzhumadil'daev, \emph{2p-Commutator on Differential Operators of Order
+p}, Lett. Math. Phys. \textbf{104} (2014), no.~7, 849--869.
+\url{https://doi.org/10.1007/s11005-014-0695-0}
+
+\bibitem{Har09}
+R. H. Hardin, \emph{Sequence A147681: Late-growing permutations: number of
+permutations of $1..n$ with every partial sum $\le$ the same partial sum
+averaged over all permutations}, The On-Line Encyclopedia of Integer Sequences,
+May 1, 2009. \url{https://oeis.org/A147681}
+
+\bibitem{KO17}
+Jang Soo Kim and Suho Oh, \emph{The Selberg integral and Young books},
+J. Combin. Theory Ser. A \textbf{145} (2017), 1--24.
+\url{https://doi.org/10.1016/j.jcta.2016.07.005}
+
+\bibitem{Kis25}
+Arthemy V. Kiselev, \emph{Wronskians as $N$-ary brackets in finite-dimensional
+analogues of $\sltwo$}, J. Phys.: Conf. Ser. \textbf{3152} (2025), no.~1,
+012044. \url{https://doi.org/10.1088/1742-6596/3152/1/012044}
+
+\bibitem{Pos09}
+Alexander Postnikov, \emph{Permutohedra, Associahedra, and Beyond}, Int. Math.
+Res. Not. IMRN \textbf{2009} (2009), no.~6, 1026--1106.
+\url{https://doi.org/10.1093/imrn/rnn153}
+
+\bibitem{PS09}
+Alexander Postnikov and Richard P. Stanley, \emph{Chains in the Bruhat order},
+J. Algebraic Combin. \textbf{29} (2009), no.~2, 133--174.
+\url{https://doi.org/10.1007/s10801-008-0125-4}
+
+\bibitem{Sha26}
+Kian Shah, \emph{Sequence A392714: $a(n)$ is the positive integer such that
+$\mathrm{Sum}_{\sigma \in S_{2n}} \mathrm{sign}(\sigma) \cdot w_{\sigma(1)} D^n
+\circ w_{\sigma(2)} D^n \circ \ldots \circ w_{\sigma(2n)} D^n = a(n) \cdot
+\mathrm{Wronskian}(w_1,\ldots,w_{2n}) \cdot D^n$, where $D = d/dx$ and
+$w_1,\ldots,w_{2n}$ are smooth functions on the real line}, The On-Line
+Encyclopedia of Integer Sequences, July 5, 2026.
+\url{https://oeis.org/A392714}
+
+\bibitem{SK26a}
+Kian C. Shah and Arthemy V. Kiselev, \emph{The alternating compositions of
+weighted differential operators yield the weights' Wronskian with which
+constant?}, preprint, 2026, arXiv:2605.11137 [math.CO].
+\url{https://doi.org/10.48550/arXiv.2605.11137}
+
+\bibitem{SK26b}
+Kian C. Shah and Arthemy V. Kiselev, \emph{New integer sequence OEIS A392714
+counts Wronskians: fast evaluation via late-growing permutations}, preprint,
+2026, arXiv:2610.08636 [math.NT].
+\url{https://doi.org/10.48550/arXiv.2610.08636}
+
+\bibitem{SK26c}
+Kian C. Shah and Arthemy V. Kiselev, \emph{The counts of parity-odd vs even
+late-growing permutations in the group $\mathbb{S}_{2p-1}$ differ by $(-1)^p$},
+preprint, 2026, arXiv:2610.35779 [math.CO].
+\url{https://doi.org/10.48550/arXiv.2610.35779}
+
+\end{thebibliography}
+
+\end{document}

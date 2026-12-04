@@ -1,0 +1,32 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OeisA392714.reducedWronskianConst_pos_and_coeff",
+    "OeisA392714.alternatingDiffOp_eq_wronskian",
+    "OeisA392714.oeisA392714_mul_superfactorial_eq_lateGrowingRawSum",
+    "OeisA392714.oeisA392714_mul_superfactorial_eq_factorial_pow_mul_reduced",
+    "OeisA392714.oeisA392714_pos",
+    "OeisA392714.isWronskianConst_iff",
+    "OeisA392714.existsUnique_isWronskianConst",
+    "OeisA392714.exponential_vandermonde_identity",
+    "OeisA392714.factorial_pow_le_padicValNat_mul_superfactorial",
+    "OeisA392714.oeisA392714_one_and_two",
+    "OeisA392714.quotientPoly_eq_prod",
+    "OeisA392714.signedSum_perm_quotient_fiber",
+    "OeisA392714.signedSum_lateGrowing_quotient_fiber",
+    "OeisA392714.signedSum_lateGrowing_prod_quotient",
+    "OeisA392714.lateGrowing_even_sub_odd",
+    "OeisA392714.lateGrowing_signed_floor_prod",
+    "OeisA392714.oeisA392714_prime_dvd_and_leading_modEq",
+    "OeisA392714.padicValNat_oeisA392714_prime",
+    "OeisA392714.reducedWronskianConst_modEq_one",
+    "OeisA392714.oeisA392714_three"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
